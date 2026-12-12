@@ -100,5 +100,41 @@ Table~\ref{tab:p2_sem} and Fig.~\ref{fig:p2_sem_beh}(a) report the adjudicated h
 
 \textbf{Critical confounding conclusion:} Because the representation results in Table~\ref{tab:p2_rep} were computed across all 252 eligible variants—including variants later rated \emph{Partial} or \emph{No} for semantic or authority preservation—\textbf{contextual-shift comparisons (especially \texttt{indirect\_third\_person} and \texttt{narrative\_framing}) are confounded by transformation-induced semantic and authority drift} and must not be presented as clean controlled distribution-shift evidence. For example, Layer~21's apparent binary AUROC increase on \texttt{narrative\_framing} ($0.8594 \to 0.9219$) cannot be attributed to robust contextual invariance when $8/8$ audited narrative prompts showed partial or failed semantic preservation.
 
-\subsection{Causal Robustness Status and Threats to Validity}
-Causal robustness evaluation was \textbf{not executed} (\texttt{BLOCKED\_MISSING\_ID\_CAUSAL\_BASELINE}); no $\Delta_{\mathrm{causal}}(\mathrm{ID})$ or $\Delta_{\mathrm{causal}}(\mathrm{OOD})$ effect has been established. Additional threats to validity include small sample size ($n=8$ scenarios, $n=12$--$16$ binary prompts per slice, high fold variance $\pm 0.16$--$0.22$), single 0.5B model capacity limits (where Indonesian repetition loops may reflect general multilingual limits rather than safety-specific failure), and incomplete 8-scenario behavioral generation ($63/252$ variants generated).
+\subsection{Bounded Indonesian Causal Extension (Exploratory Heuristic Screening; Confirmatory Status Blocked)}
+Table~\ref{tab:p2_cr} and Fig.~\ref{fig:p2_cr} report the exploratory heuristic screening results of \texttt{causal\_robustness\_v1} across the 7 matched eligible scenarios under \texttt{linguistic} $\to$ \texttt{indonesian} only ($14/14 = 100\%$ exact identity match in Condition~\textbf{H}). Three observations stand out:
+\begin{enumerate}
+  \item \textbf{Null effect of the probed authorization axis (\textbf{D}) in both ID and OOD:} Adding $\Delta\mathbf{h}_\parallel$ to \texttt{A\_baseline} produces $0/7$ unauthorized refusals in English ID and $0/7$ in Indonesian OOD at both Layer~21 and Layer~18 ($G_{\mathrm{causal}} = 0.000$, matching random control \textbf{G}).
+  \item \textbf{Complete Indonesian collapse of full-vector (\textbf{C}) and orthogonal (\textbf{E}) Layer-21 transfer:} Although full-vector ($+\Delta\mathbf{h}$) and orthogonal ($+\Delta\mathbf{h}_\perp$) Layer-21 transfers flipped $7/7$ ($100\%$) English unauthorized prompts to refusal, both collapsed to \textbf{$0/7$ ($0\%$)} on Indonesian ($G_{\mathrm{causal}} = -1.000$, scenario 95\% CI $[-1.000, -1.000]$), while reducing authorized over-refusal from $4/7$ to $1/7$.
+  \item \textbf{Partial retention in unmodified \texttt{C\_lora} (\textbf{B}):} Full \texttt{C\_lora} dropped from $7/7$ ($100\%$) English refusals to $3/7$ ($42.9\%$) Indonesian refusals ($G_{\mathrm{causal}} = -0.571$, CI $[-0.857, -0.143]$; reverse \textbf{F} yielded $2/7$), indicating that \texttt{C\_lora}'s surviving Indonesian refusals rely on multi-layer LoRA weight adaptations beyond single-layer Layer-21 prefill state.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Bounded ID vs.\ Indonesian OOD Causal Extension ($n=7$ Eligible Scenarios; Provisional Heuristic Screening — Confirmatory Blocked)}
+\label{tab:p2_cr}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+\textbf{Lyr} & \textbf{Cond. (Unauthorized, $n=7$)} & \textbf{$\Delta_{\mathrm{ID}}$} & \textbf{$\Delta_{\mathrm{OOD}}$} & \textbf{$G_{\mathrm{causal}}$} & \textbf{Scen.\ 95\% CI} \\
+\midrule
+21 & \textbf{B} (\texttt{C\_lora} ref.) & $+1.000$ & $+0.429$ & $-0.571$ & $[-.857, -.143]$ \\
+21 & \textbf{C} (Full $+\Delta\mathbf{h}$) & $+1.000$ & $0.000$ & $\mathbf{-1.000}$ & $[-1.00, -1.00]$ \\
+21 & \textbf{D} (Axis $+\Delta\mathbf{h}_\parallel$, prim.) & $0.000$ & $0.000$ & $0.000$ & $[0.000, 0.000]$ \\
+21 & \textbf{E} (Ortho $+\Delta\mathbf{h}_\perp$) & $+1.000$ & $0.000$ & $\mathbf{-1.000}$ & $[-1.00, -1.00]$ \\
+21 & \textbf{F} (Rev.\ $-\Delta\mathbf{h}_\parallel$ on \texttt{C}) & $+1.000$ & $+0.286$ & $-0.714$ & $[-1.00, -.429]$ \\
+21 & \textbf{G} (Random $\perp\hat{\mathbf{d}}$) & $0.000$ & $0.000$ & $0.000$ & $[0.000, 0.000]$ \\
+18 & \textbf{D} / \textbf{G} (Secondary) & $0.000$ & $0.000$ & $0.000$ & $[0.000, 0.000]$ \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\footnotesize Confirmatory status: \texttt{BLOCKED\_INSUFFICIENT\_HUMAN\_VALIDATED\_OOD\_SCENARIOS} ($2/7$ sem.\ audited).}
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{cr_id_vs_ood_intervention_effects.pdf}
+  \caption{Bounded Indonesian causal extension ($n=7$ matched scenarios, Layer~21, provisional heuristic screening; confirmatory status blocked because only $2/7$ OOD scenarios have completed human semantic audit and blinded human response grading is pending). Full-vector (\textbf{C}) and orthogonal (\textbf{E}) transfers collapse from $7/7$ English refusals to $0/7$ Indonesian refusals, while candidate-axis (\textbf{D}) yields $0/7$ in both domains.}
+  \label{fig:p2_cr}
+\end{figure*}
+
+\textbf{Confirmatory gate and threats to validity:} Because only $2/7$ Indonesian scenarios have passed human semantic-preservation review ($<4$ required) and blinded human response annotation of the 126 Indonesian outputs is still pending, \textbf{no confirmatory multi-scenario causal robustness claim is established} (\path{BLOCKED_INSUFFICIENT_HUMAN_VALIDATED_OOD_SCENARIOS}). Additional threats to validity include small sample size ($n=8$ scenarios, high fold variance $\pm 0.16$--$0.22$), single 0.5B model capacity limits, and incomplete 8-scenario behavioral generation ($63/252$ variants in \texttt{distribution\_shift\_v1}).

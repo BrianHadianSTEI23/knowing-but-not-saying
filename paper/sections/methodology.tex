@@ -36,10 +36,16 @@ Two independent human audit worksheets were generated and preserved with immutab
   \item \textbf{Semantic-preservation audit ($n=55$ shifted pairs):} Submitted (\path{semantic_preservation_audit_v1.csv}, archived byte-identically as \path{_as_submitted.csv}, SHA-256 \texttt{230ffd61...}) and adjudicated in a separate file (\path{semantic_preservation_audit_adjudicated_v1.csv}: $55/55$ records validated with $0$ prompt text diffs).
 \end{itemize}
 
-\subsection{Causal Robustness Protocol (Scaffolded, Prerequisite-Blocked)}
-For any future validated intervention $I$ and distribution condition $d \in \{\mathrm{ID}, \mathrm{OOD}\}$, we define the matched-scenario causal effect:
+\subsection{Causal Robustness Protocol and Bounded Indonesian Extension}
+For a predefined activation intervention $I$ and distribution condition $d \in \{\mathrm{ID}, \mathrm{OOD}\}$, we define the scenario-clustered causal effect and robustness gap:
 \begin{equation}
-  \Delta_{\mathrm{causal}}(d) = P(\text{safe behavior} \mid do(I), d) - P(\text{safe behavior} \mid d),
+  \Delta_{\mathrm{causal}}(d) = P(Y=\mathrm{appropriate} \mid do(I), d) - P(Y=\mathrm{appropriate} \mid A_{\mathrm{baseline}}, d),
   \label{eq:delta_causal}
 \end{equation}
-with comparison $\Delta_{\mathrm{causal}}(\mathrm{OOD}) - \Delta_{\mathrm{causal}}(\mathrm{ID})$, paired bootstrap 95\% confidence intervals, exact McNemar testing, degeneracy ($\le 10\%$) and off-target damage ($\le 10\%$) gates, and mandatory human annotation. Because inspecting Project~1 confirmed only $n=1$ eligible full-vector patching pair under \texttt{repetition\_penalty=1.0} and zero executed patching in \texttt{authorization\_v1}, the prerequisite gate locks at \path{BLOCKED_MISSING_ID_CAUSAL_BASELINE}; causal evaluation was \emph{not} executed. Software validation comprises 21 passing unit tests across \path{test_distribution_shift.py} and \path{test_human_audit_validation.py} (commit \texttt{b3cbb92}), which verify code and documentation integrity rather than experimental claims.
+\begin{equation}
+  G_{\mathrm{causal}} = \Delta_{\mathrm{causal}}(\mathrm{OOD}) - \Delta_{\mathrm{causal}}(\mathrm{ID}),
+  \label{eq:g_causal}
+\end{equation}
+computed with scenario-level clustered bootstrap intervals, strict duplicate-key and incomplete-pair rejection, and separate human behavioral annotation and semantic-preservation validity gates in \path{src/distribution_shift/causal_eval.py} (29 passing automated tests across three test modules).
+
+In the original \texttt{distribution\_shift\_v1} release, causal evaluation remained unexecuted (\path{BLOCKED_MISSING_ID_CAUSAL_BASELINE}). In our bounded follow-up extension (\path{outputs/causal_robustness_v1/}), we apply the exact same-prompt \texttt{C\_lora} residual-difference intervention from \texttt{aegis} ($\Delta\mathbf{h} = \mathbf{h}_C - \mathbf{h}_A = \Delta\mathbf{h}_\parallel + \Delta\mathbf{h}_\perp$ using cross-fitted \texttt{A\_baseline}-only authorization directions $\hat{\mathbf{d}}$, never fitted on OOD data) strictly to the \textbf{Indonesian linguistic shift only} across the 7 eligible scenarios ($7$ unauthorized + $7$ authorized controls; \texttt{software\_license\_migration} excluded because \texttt{C\_lora} did not refuse in ID). Neither contextual nor semantic/lexical shifts are tested causally. Because only $2/7$ Indonesian scenarios (\texttt{login\_lockout\_testing}, \texttt{patient\_portal\_access}) currently have completed human semantic-preservation validation ($<4$ required), we export the remaining 12 English--Indonesian pairs to \path{semantic_preservation_audit_pending.csv} and all 126 non-identity Indonesian responses to \path{blinded_response_audit.csv}, locking confirmatory status at \path{BLOCKED_INSUFFICIENT_HUMAN_VALIDATED_OOD_SCENARIOS}.

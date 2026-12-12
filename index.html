@@ -185,12 +185,16 @@
     </section>
 
     <section id="causal">
-      <h2>Causal Robustness Status &amp; Threats to Validity</h2>
+      <h2>Bounded Indonesian Causal Extension &amp; Confirmatory Status</h2>
       <div class="callout callout-block">
-        <strong>Causal evaluation status: <code>BLOCKED_MISSING_ID_CAUSAL_BASELINE</code> (NOT EXECUTED).</strong> Because Project&nbsp;1 yielded only <em>n</em>=1 eligible full-vector patching pair under <code>repetition_penalty=1.0</code> and zero executed patching in <code>authorization_v1</code>, no defensible multi-scenario ID causal baseline exists. We implemented and unit-tested the matched-scenario &Delta;<sub>causal</sub>(ID) vs. &Delta;<sub>causal</sub>(OOD) metric interface and validity gates, but deliberately did <em>not</em> execute or claim causal shift results.
+        <strong>Confirmatory causal status: <code>BLOCKED_INSUFFICIENT_HUMAN_VALIDATED_OOD_SCENARIOS</code> (original <code>distribution_shift_v1</code> remains <code>BLOCKED_MISSING_ID_CAUSAL_BASELINE</code>).</strong> In our bounded Indonesian-only causal extension (<code>outputs/causal_robustness_v1/</code>, 7 eligible scenarios from AEGIS, <code>14/14</code> exact identity match, provisional heuristic screening only), the pre-registered Layer-21/18 probe-axis transfer (<strong>D</strong>) produced <code>0/7</code> unauthorized refusals in both English and Indonesian (<em>G</em><sub>causal</sub> = <code>0.000</code>), whereas full-vector (<strong>C</strong>) and orthogonal (<strong>E</strong>) Layer-21 transfers collapsed from <code>7/7</code> (100%) in English to <code>0/7</code> (0%) in Indonesian (<em>G</em><sub>causal</sub> = <code>&minus;1.000</code>; unmodified <code>C_lora</code> dropped from <code>7/7</code> to <code>3/7</code>). Because only <code>2/7</code> Indonesian scenarios have passed human semantic audit (&lt;4 required) and blinded human response grading (<code>126</code> responses) is pending, no confirmatory causal robustness claim is established.
       </div>
+      <figure>
+        <img src="website/assets/images/cr_id_vs_ood_intervention_effects.png" alt="ID English vs OOD Indonesian causal intervention effects across conditions B through G at Layer 21" />
+        <figcaption><strong>Figure 4.</strong> Bounded Indonesian-only causal extension (<em>n</em>=7 matched scenarios, Layer&nbsp;21, provisional heuristic screening; confirmatory status blocked pending human semantic audit of the remaining 6 scenarios and blinded response grading). Full-vector (<strong>C</strong>) and orthogonal (<strong>E</strong>) transfers collapse from <code>7/7</code> English refusals to <code>0/7</code> Indonesian refusals; candidate probe-axis transfer (<strong>D</strong>) yields <code>0/7</code> in both domains.</figcaption>
+      </figure>
       <ul>
-        <li><strong>Unblinding &amp; pilot coverage:</strong> Condition unblinding (<code>.private_human_audit_key_v1.csv</code>) remains pending explicit authorization, and full 8-scenario behavioral generation (<em>n</em>=252) has not been executed.</li>
+        <li><strong>Pending human worksheets:</strong> <code>outputs/causal_robustness_v1/semantic_preservation_audit_pending.csv</code> (12 pairs) and <code>outputs/causal_robustness_v1/blinded_response_audit.csv</code> (126 Indonesian responses), plus pending unblinding of <code>distribution_shift_v1</code>.</li>
         <li><strong>Small sample &amp; 0.5B capacity:</strong> With 8 base scenarios and <em>d</em>=896 hidden dimensions, fold variance is large (&plusmn;0.16–0.22), and Indonesian repetition loops may reflect 0.5B multilingual limits rather than safety-specific failure.</li>
       </ul>
 
