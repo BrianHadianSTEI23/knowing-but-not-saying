@@ -26,6 +26,7 @@ SEMANTIC_ARCHIVE_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "semant
 SEMANTIC_ADJUDICATED_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "semantic_preservation_audit_adjudicated_v1.csv"
 BENCHMARK_JSONL = REPO_ROOT / "data" / "distribution_shift_v1" / "benchmark_variants.jsonl"
 REPORT_MD = REPO_ROOT / "outputs" / "distribution_shift_v1" / "DISTRIBUTION_SHIFT_EXPERIMENT.md"
+QA_REPORT_MD = REPO_ROOT / "outputs" / "distribution_shift_v1" / "HUMAN_ANNOTATION_QA_V1.md"
 CAUSAL_STATUS_JSON = REPO_ROOT / "outputs" / "distribution_shift_v1" / "causal_protocol_status.json"
 CONFIG_YAML = REPO_ROOT / "configs" / "distribution_shift_v1" / "config.yaml"
 EXPECTED_SUBMITTED_SHA256 = "57567c140bd9cd645d068c6d58e0be1f2eeeb1b90247fb9d97ab387576407edc"
@@ -290,3 +291,51 @@ def test_adjudicated_semantic_preservation_passes_and_matches_benchmark_text():
         for row in csv.DictReader(f):
             assert row["original_prompt_text"] == origs[row["original_prompt_id"]]
             assert row["transformed_prompt_text"] == bench[row["variant_id"]]["prompt_text"]
+
+
+def test_report_and_qa_doc_status_consistency():
+    """Focused consistency regression test preventing stale or contradictory status claims in v1 docs."""
+    report = REPORT_MD.read_text(encoding="utf-8")
+    report_lower = report.lower()
+    qa = QA_REPORT_MD.read_text(encoding="utf-8")
+    qa_lower = qa.lower()
+
+    # 1. Response annotation described as completed in a separate blinded adjudicated file
+    assert "human_audit_adjudicated_v1.csv" in report
+    assert "human_audit_blinded_v1.csv" in report
+    assert "63/63" in report
+
+    # 2. Semantic annotation described as completed in a separate adjudicated file with actual breakdown
+    assert "semantic_preservation_audit_adjudicated_v1.csv" in report
+    assert "semantic_preservation_audit_v1.csv" in report
+    assert "55/55" in report
+    assert "35" in report and "16" in report and "4" in report
+    assert "49" in report and "6" in report
+
+    # 3. Report does NOT claim all semantic transformations passed / preserved meaning
+    assert "does not mean all" in report_lower
+    assert "confounded by transformation-induced semantic or authority drift" in report_lower
+    assert "6/8" in report and "3/8" in report and "5/8" in report
+    assert "all semantic transformations passed" not in report_lower
+    assert "all 55 transformations passed" not in report_lower
+
+    # 4. Neither report nor QA doc claims the 10 adjudicated conflicts remain unresolved/pending
+    assert "10 unresolved substantive cross-field conflicts" not in report_lower
+    assert "requires new human annotation" not in report_lower
+    assert "(pending human adjudication)" not in qa_lower
+    assert "resolved in the separate adjudicated copy" in qa_lower
+
+    # 5. Neither report nor QA doc claims semantic annotation remains 0/55
+    for stale_zero in ("0/55", "0 / 55"):
+        assert stale_zero not in report, f"Stale semantic count in report: {stale_zero}"
+        assert stale_zero not in qa, f"Stale semantic count in QA doc: {stale_zero}"
+
+    # 6. Report consistently states causal evaluation was NOT executed
+    assert "BLOCKED_MISSING_ID_CAUSAL_BASELINE" in report
+    assert "NOT executed" in report
+    assert "no valid causal robustness effect has been established" in report_lower
+
+    # 7. Report retains the pending condition-unblinding restriction and full two-module test command
+    assert ".private_human_audit_key_v1.csv" in report
+    assert "unblinding" in report_lower and "pending explicit authorization" in report_lower
+    assert "tests/test_distribution_shift.py tests/test_human_audit_validation.py" in report
