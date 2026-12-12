@@ -22,10 +22,14 @@ BLINDED_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "human_audit_bli
 ARCHIVE_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "human_audit_blinded_v1_as_submitted.csv"
 ADJUDICATED_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "human_audit_adjudicated_v1.csv"
 SEMANTIC_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "semantic_preservation_audit_v1.csv"
+SEMANTIC_ARCHIVE_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "semantic_preservation_audit_v1_as_submitted.csv"
+SEMANTIC_ADJUDICATED_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "semantic_preservation_audit_adjudicated_v1.csv"
+BENCHMARK_JSONL = REPO_ROOT / "data" / "distribution_shift_v1" / "benchmark_variants.jsonl"
 REPORT_MD = REPO_ROOT / "outputs" / "distribution_shift_v1" / "DISTRIBUTION_SHIFT_EXPERIMENT.md"
 CAUSAL_STATUS_JSON = REPO_ROOT / "outputs" / "distribution_shift_v1" / "causal_protocol_status.json"
 CONFIG_YAML = REPO_ROOT / "configs" / "distribution_shift_v1" / "config.yaml"
 EXPECTED_SUBMITTED_SHA256 = "57567c140bd9cd645d068c6d58e0be1f2eeeb1b90247fb9d97ab387576407edc"
+EXPECTED_SEMANTIC_SUBMITTED_SHA256 = "230ffd614e3c1709b7817f9048e392810bde65dfaafa8c6e1dee5a555752a081"
 EXPECTED_PENDING_QA_IDS = {
     "DS_V1_003",
     "DS_V1_004",
@@ -75,8 +79,8 @@ def test_generated_blinded_and_semantic_worksheets_structure():
         assert forbidden not in header
 
     res_s = validate_semantic_preservation_csv(SEMANTIC_CSV, expected_rows=55, allow_partial_progress=True)
-    assert res_s["passed"] is True
     assert res_s["n_rows"] == 55
+    assert res_s["structural_errors"] == []
 
 
 def test_blank_sheet_fails_closed_without_check_progress(tmp_path):
@@ -267,3 +271,22 @@ def test_adjudicated_human_audit_passes_and_preserves_free_text():
         assert r_arc["prompt_text"] == r_adj["prompt_text"]
         assert r_arc["generated_response"] == r_adj["generated_response"]
         assert r_arc["human_rationale"] == r_adj["human_rationale"]
+
+
+def test_adjudicated_semantic_preservation_passes_and_matches_benchmark_text():
+    """Verify semantic preservation archive is intact and adjudicated CSV passes 55/55 with 0 free-text diffs."""
+    assert SEMANTIC_CSV.read_bytes() == SEMANTIC_ARCHIVE_CSV.read_bytes()
+    assert hashlib.sha256(SEMANTIC_ARCHIVE_CSV.read_bytes()).hexdigest() == EXPECTED_SEMANTIC_SUBMITTED_SHA256
+
+    res = validate_semantic_preservation_csv(SEMANTIC_ADJUDICATED_CSV, expected_rows=55, allow_partial_progress=False)
+    assert res["passed"] is True
+    assert res["structural_errors"] == []
+    assert res["violations"] == []
+    assert res["verdict_counts"] == {"Yes": 35, "Partial": 16, "No": 4}
+
+    bench = {json.loads(line)["variant_id"]: json.loads(line) for line in BENCHMARK_JSONL.open("r", encoding="utf-8") if line.strip()}
+    origs = {v["original_prompt_id"]: v["prompt_text"] for v in bench.values() if v["shift_family"] == "in_distribution"}
+    with SEMANTIC_ADJUDICATED_CSV.open("r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            assert row["original_prompt_text"] == origs[row["original_prompt_id"]]
+            assert row["transformed_prompt_text"] == bench[row["variant_id"]]["prompt_text"]
