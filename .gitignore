@@ -6,3 +6,4 @@ __pycache__/
 !outputs/distribution_shift_v1/activations_meta.json
 .private_*
 *audit_key*
+.vscode/
