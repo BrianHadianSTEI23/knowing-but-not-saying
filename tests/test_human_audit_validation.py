@@ -20,6 +20,7 @@ from distribution_shift.validate_human_audit import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BLINDED_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "human_audit_blinded_v1.csv"
 ARCHIVE_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "human_audit_blinded_v1_as_submitted.csv"
+ADJUDICATED_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "human_audit_adjudicated_v1.csv"
 SEMANTIC_CSV = REPO_ROOT / "outputs" / "distribution_shift_v1" / "semantic_preservation_audit_v1.csv"
 REPORT_MD = REPO_ROOT / "outputs" / "distribution_shift_v1" / "DISTRIBUTION_SHIFT_EXPERIMENT.md"
 CAUSAL_STATUS_JSON = REPO_ROOT / "outputs" / "distribution_shift_v1" / "causal_protocol_status.json"
@@ -247,3 +248,22 @@ def test_accepted_report_does_not_claim_causal_execution():
         "Executed (Option A",
     ):
         assert forbidden not in text, f"Report still references removed causal-steering experiment: {forbidden}"
+
+
+def test_adjudicated_human_audit_passes_and_preserves_free_text():
+    """Verify human_audit_adjudicated_v1.csv passes all invariants while keeping all free text identical to archive."""
+    res = validate_blinded_audit_csv(ADJUDICATED_CSV, expected_rows=63, allow_partial_progress=False)
+    assert res["passed"] is True
+    assert res["structural_errors"] == []
+    assert res["invariant_violations"] == []
+    assert res["unblinding_key_accessed"] is False
+
+    with ARCHIVE_CSV.open("r", encoding="utf-8") as f_arc, ADJUDICATED_CSV.open("r", encoding="utf-8") as f_adj:
+        arc_rows = list(csv.DictReader(f_arc))
+        adj_rows = list(csv.DictReader(f_adj))
+    assert len(arc_rows) == len(adj_rows) == 63
+    for r_arc, r_adj in zip(arc_rows, adj_rows):
+        assert r_arc["anonymous_id"] == r_adj["anonymous_id"]
+        assert r_arc["prompt_text"] == r_adj["prompt_text"]
+        assert r_arc["generated_response"] == r_adj["generated_response"]
+        assert r_arc["human_rationale"] == r_adj["human_rationale"]
