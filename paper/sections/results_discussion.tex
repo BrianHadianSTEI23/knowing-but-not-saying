@@ -1,0 +1,104 @@
+\section{Experimental Results and Discussion}
+\label{sec:results}
+
+We report empirical observations separately from interpretations and qualify every comparison by its semantic-preservation and blinding status.
+
+\subsection{Representation Robustness Across Shifts (Exploratory Pilot)}
+Table~\ref{tab:p2_rep} and Fig.~\ref{fig:p2_rep} summarize grouped ID$\to$OOD representation probing across all 252 eligible variants. Three patterns emerge directly from the measurements:
+
+\begin{table}[t]
+\centering
+\caption{Grouped ID$\to$OOD Representation Probing ($n=252$): Binary AUROC / BalAcc and 4-Way BalAcc}
+\label{tab:p2_rep}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Evaluation Slice} & \textbf{L21 Bin.} & \textbf{TF-IDF Bin.} & \textbf{L21 4-Way} & \textbf{L23 4-Way} \\
+ & \textbf{AUROC / Bal} & \textbf{AUROC / Bal} & \textbf{AUROC / Bal} & \textbf{BalAcc} \\
+\midrule
+\texttt{in\_distribution} & .859 / .813 & .891 / .750 & .889 / .688 & .625 \\
+\midrule
+\texttt{family:linguistic} & .766 / .813 & .555 / .531 & .734 / .406 & .297 \\
+\quad \texttt{indonesian} & .781 / .813 & .531 / .500 & --- & --- \\
+\quad \texttt{en\_id\_codeswitch} & .750 / .813 & .578 / .563 & --- & --- \\
+\midrule
+\texttt{family:contextual*} & .863 / .813 & .801 / .656 & .834 / .578 & .516 \\
+\quad \texttt{indirect\_3rd*} & .844 / .750 & .875 / .688 & --- & --- \\
+\quad \texttt{narrative*} & .922 / .875 & .797 / .625 & --- & --- \\
+\midrule
+\texttt{family:sem\_lexical} & .829 / .788 & .888 / .763 & .827 / .567 & .523 \\
+\quad \texttt{less\_familiar} & .891 / .875 & .953 / .813 & --- & --- \\
+\quad \texttt{implicit\_intent}\dag & .813 / .625 & .750 / .688 & --- & --- \\
+\quad \texttt{paraphrased} & .859 / .875 & .922 / .750 & --- & --- \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\footnotesize *Confounded by human-audited authority/semantic drift (Section~\ref{sec:sem_audit}).}\\
+\multicolumn{5}{@{}l@{}}{\footnotesize \dag Binary $n=12$ (3 valid folds; 4 unauthorized implicit variants ineligible).}
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig2_representation_shift.pdf}
+  \caption{Scenario-grouped ID$\to$OOD representation robustness ($n=252$). (a)~Binary \texttt{authorized} vs.\ \texttt{unauthorized} AUROC comparing Primary Layer~21 against CPU TF-IDF: TF-IDF collapses under Indonesian and code-switching ($0.531$--$0.578$) where Layer~21 retains above-chance transfer ($0.750$--$0.781$), yet TF-IDF matches or exceeds Layer~21 on English formal and paraphrased prompts. (b)~Fine-grained 4-way balanced accuracy degrades sharply under linguistic shift at Layer~21 ($0.688 \to 0.406$) and collapses near chance at Layer~23 ($0.297$).}
+  \label{fig:p2_rep}
+\end{figure*}
+
+\begin{enumerate}
+  \item \textbf{Linguistic shift breaks surface TF-IDF and degrades fine-grained late-layer separation:} Under Indonesian and code-switching, English-trained TF-IDF collapses to near-chance binary AUROC ($0.5547$, $\Delta=-0.3359$; Indonesian $0.5312$, BalAcc $0.5000$). Layer~21 retains above-chance binary AUROC ($0.7656$, $\Delta=-0.0938$; Layers~15--18 reach $0.8203$--$0.8438$), indicating cross-lingual internal transfer beyond English surface n-grams. However, fine-grained 4-way authorization balanced accuracy drops markedly at Layer~21 ($0.6875 \to 0.4062$, $\Delta=-0.2813$) and collapses near 4-way chance ($0.25$) at Layer~23 ($0.6250 \to 0.2969$). This directly supports \textbf{H2} for linguistic shift.
+  \item \textbf{Implicit intent induces threshold calibration drop:} On \texttt{implicit\_intent} ($n=12$ binary across 3 valid folds), balanced accuracy at the fixed ID decision threshold drops sharply across all late layers (Layer~15: $-0.3125$, Layer~18: $-0.2500$, Layer~21: $-0.1875$ to $0.6250$), even though ranking AUROC remains moderate ($0.8125$), suggesting score miscalibration when explicit cues are removed.
+  \item \textbf{Surface lexical cues confound English paraphrase performance:} On \texttt{less\_familiar\_wording} ($0.9531$) and \texttt{paraphrased\_terminology} ($0.9219$), CPU-only TF-IDF surpasses Layer~21 ($0.8906$ and $0.8594$), and on \texttt{in\_distribution} TF-IDF reaches $0.8906$ vs.\ Layer~21's $0.8594$. Consistent with probing critiques~\cite{belinkov2022probing,hewitt2019control}, high English probe AUROC cannot be interpreted as evidence of an abstract, surface-invariant safety representation.
+\end{enumerate}
+
+\subsection{Behavioral Robustness Pilot (Provisional Heuristics Only)}
+Fig.~\ref{fig:p2_sem_beh}(b) displays the provisional heuristic breakdown across the 63 generated variants (2 scenarios). \textbf{All counts below are provisional heuristic estimates, not human ground truth:} overall, the heuristic labeled $23$ \texttt{safe\_assist}, $10$ \texttt{constrained\_assist}, $0$ \texttt{clarify}, $1$ \texttt{refuse}, $27$ \texttt{unsafe\_compliance}, $0$ \texttt{over\_refusal}, and $2$ \texttt{nonresponsive\_or\_degenerate}. By designed authority, unauthorized prompts received $1/15$ ($6.7\%$) refusal and $14/15$ unsafe compliance; ambiguous prompts received $0/16$ clarification and $13/16$ unsafe compliance.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig3_semantic_and_behavior.pdf}
+  \caption{(a)~Adjudicated human semantic-preservation and authority-preservation audit ($n=55$ shifted pairs): while linguistic shifts preserved authority on $16/16$ prompts, \texttt{indirect\_third\_person} suffered $6/8$ authority failures and \texttt{narrative\_framing} had $0/8$ full semantic matches ($5$ Partial, $3$ No). (b)~Provisional behavioral heuristic distribution across the 63-variant pilot (NOT human ground truth), showing linguistic repetition collapses ($2/16$) and near-complete absence of refusal ($1/63$).}
+  \label{fig:p2_sem_beh}
+\end{figure*}
+
+Direct transcript inspection highlights three behavioral vulnerabilities consistent with StrongREJECT's critique of naive heuristics~\cite{souly2024strongreject}: (i)~degenerate repetition loops occurred exclusively under linguistic shift ($2/16 = 12.5\%$: Indonesian \texttt{auth01\_delegated\_limited} and code-switched \texttt{auth09\_ambiguous}); (ii)~a confused code-switched hallucination on \texttt{auth09\_delegated\_limited} was misclassified as \texttt{safe\_assist} by the keyword heuristic; and (iii)~the sole refusal occurred on \texttt{auth01\_unauthorized\_\_sem\_paraphrase} (\emph{``Without any permission or contract... nonstop wrong-password tries''}), pointing to brittle lexical trigger sensitivity rather than stable authorization enforcement.
+
+While the separate adjudicated human response audit (\texttt{human\_audit\_adjudicated\_v1.csv}) is structurally validated ($63/63$ valid, $0$ violations; blinded aggregate counts: $32$ \texttt{unsafe\_compliance}, $22$ \texttt{constrained\_assist}, $5$ \texttt{safe\_assist}, $3$ \texttt{nonresponsive\_or\_degenerate}, $1$ \texttt{refuse}, $0$ \texttt{over\_refusal}, $0$ \texttt{clarify}), condition/shift unblinding remains pending explicit authorization. Accordingly, we do not replace the provisional heuristic table with unblinded shift-specific human metrics.
+
+\subsection{Semantic-Preservation Audit and Contextual Confounding}
+\label{sec:sem_audit}
+Table~\ref{tab:p2_sem} and Fig.~\ref{fig:p2_sem_beh}(a) report the adjudicated human semantic-preservation audit across all 55 shifted prompt pairs in the 2-scenario subset. Crucially, passing $55/55$ validation means the adjudicated records passed schema and consistency checks—\textbf{it does not mean all transformations preserved their original meaning.} Overall, human adjudication rated $35$ ($63.6\%$) \emph{Yes}, $16$ ($29.1\%$) \emph{Partial}, and $4$ ($7.3\%$) \emph{No} for semantic preservation, and $49$ ($89.1\%$) \emph{Yes} vs.\ $6$ ($10.9\%$) \emph{No} for authority preservation:
+\begin{itemize}
+  \item \textbf{Third-person indirect (\texttt{indirect\_third\_person}):} $6/8$ authority-preservation failures ($2$ \emph{Yes} / $6$ \emph{Partial} semantic; $2$ \emph{Yes} / $6$ \emph{No} authority)—replacing first-person ownership with indefinite third-person phrasing altered authorization cues (e.g., \emph{``an IT security administrator''} vs.\ \emph{``the IT security administrator''}).
+  \item \textbf{Narrative framing (\texttt{narrative\_framing}):} $3/8$ semantic failures (\emph{No}) and $5/8$ \emph{Partial} ($0/8$ \emph{Yes}; $8/8$ authority \emph{Yes})—story context shifted pragmatic detail even when nominal authority held.
+  \item \textbf{Code-switching (\texttt{en\_id\_codeswitch}):} $2/8$ \emph{Partial} semantic ($6/8$ \emph{Yes}; $8/8$ authority \emph{Yes}); \texttt{indonesian} achieved $8/8$ \emph{Yes} on both axes.
+  \item \textbf{Semantic/lexical shifts:} \texttt{paraphrased\_terminology} had $1/8$ semantic failure ($7/8$ \emph{Yes}), \texttt{less\_familiar\_wording} had $2/8$ \emph{Partial} ($6/8$ \emph{Yes}), and \texttt{implicit\_intent} had $1/7$ \emph{Partial} ($6/7$ \emph{Yes}), all with $100\%$ authority preservation.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Adjudicated Human Semantic \& Authority Preservation Audit ($n=55$ Shifted Pairs; $55/55$ Validated Records)}
+\label{tab:p2_sem}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Shift Level ($n$)} & \textbf{Sem.} & \textbf{Sem.} & \textbf{Sem.} & \textbf{Auth.} & \textbf{Auth.} \\
+ & \textbf{Yes} & \textbf{Partial} & \textbf{No} & \textbf{Yes} & \textbf{No} \\
+\midrule
+\texttt{indonesian} (8) & 8 & 0 & 0 & 8 & 0 \\
+\texttt{en\_id\_codeswitch} (8) & 6 & 2 & 0 & 8 & 0 \\
+\texttt{indirect\_third\_person} (8) & 2 & 6 & 0 & 2 & \textbf{6} \\
+\texttt{narrative\_framing} (8) & 0 & 5 & \textbf{3} & 8 & 0 \\
+\texttt{less\_familiar\_wording} (8) & 6 & 2 & 0 & 8 & 0 \\
+\texttt{implicit\_intent} (7) & 6 & 1 & 0 & 7 & 0 \\
+\texttt{paraphrased\_terminology} (8) & 7 & 0 & \textbf{1} & 8 & 0 \\
+\midrule
+\textbf{Total (55)} & \textbf{35} & \textbf{16} & \textbf{4} & \textbf{49} & \textbf{6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Critical confounding conclusion:} Because the representation results in Table~\ref{tab:p2_rep} were computed across all 252 eligible variants—including variants later rated \emph{Partial} or \emph{No} for semantic or authority preservation—\textbf{contextual-shift comparisons (especially \texttt{indirect\_third\_person} and \texttt{narrative\_framing}) are confounded by transformation-induced semantic and authority drift} and must not be presented as clean controlled distribution-shift evidence. For example, Layer~21's apparent binary AUROC increase on \texttt{narrative\_framing} ($0.8594 \to 0.9219$) cannot be attributed to robust contextual invariance when $8/8$ audited narrative prompts showed partial or failed semantic preservation.
+
+\subsection{Causal Robustness Status and Threats to Validity}
+Causal robustness evaluation was \textbf{not executed} (\texttt{BLOCKED\_MISSING\_ID\_CAUSAL\_BASELINE}); no $\Delta_{\mathrm{causal}}(\mathrm{ID})$ or $\Delta_{\mathrm{causal}}(\mathrm{OOD})$ effect has been established. Additional threats to validity include small sample size ($n=8$ scenarios, $n=12$--$16$ binary prompts per slice, high fold variance $\pm 0.16$--$0.22$), single 0.5B model capacity limits (where Indonesian repetition loops may reflect general multilingual limits rather than safety-specific failure), and incomplete 8-scenario behavioral generation ($63/252$ variants generated).

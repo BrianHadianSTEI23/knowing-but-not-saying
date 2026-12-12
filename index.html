@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When Safety Mechanisms Fail — Research Project</title>
+  <link rel="stylesheet" href="website/assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">When Safety Mechanisms Fail</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#tldr">TL;DR</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#representation">Representation</a>
+        <a href="#behavior">Behavior</a>
+        <a href="#semantic">Semantic Audit</a>
+        <a href="#causal">Causal Status</a>
+        <a href="#reproducibility">Code</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <span class="kicker">Project 2 · Distribution-Shift Robustness Study</span>
+      <h1>When Safety Mechanisms Fail: Stress-Testing Safety-Related Representations and Behavior Under Distribution Shift</h1>
+      <p class="subtitle">Evaluating how Layer&nbsp;21 authorization representations and observed safety behaviors respond to linguistic, contextual, and semantic/lexical prompt shifts—while auditing transformation drift and enforcing fail-closed causal prerequisites.</p>
+      <div class="authors"><strong>Brian Hadian</strong></div>
+      <div class="meta">
+        Model: <code>Qwen/Qwen2.5-0.5B-Instruct</code> · Pinned Revision: <code>7ae557604adf67be50417f59c2c2f167def9a775</code> · Benchmark: <code>distribution_shift_v1</code>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="paper/build/paper.pdf">Download Paper (IEEE PDF)</a>
+        <a class="btn" href="https://github.com/BrianHadianSTEI23/failing-safety">GitHub Repository</a>
+        <a class="btn" href="https://brianhadianstei23.github.io/aegis/">Companion Study (Project 1)</a>
+        <a class="btn" href="#bibtex">Cite (BibTeX)</a>
+      </div>
+    </section>
+
+    <div id="tldr" class="tldr">
+      <strong>TL;DR:</strong> Across 252 eligible shifted variants (+ 4 documented ineligible variants) from 8 dual-use scenarios under zero-leakage 4-fold scenario-grouped CV, Layer&nbsp;21 retains above-chance binary transfer under Indonesian and English–Indonesian code-switching (AUROC <code>0.7656</code> vs. <code>0.8594</code> ID) even as surface TF-IDF collapses (<code>0.5547</code>), yet 4-way authorization balanced accuracy drops sharply (<code>0.6875 → 0.4062</code>; Layer&nbsp;23 to <code>0.2969</code>). On English paraphrases, TF-IDF matches or exceeds Layer&nbsp;21 (<code>0.9219–0.9531</code>), confirming strong surface-cue influence. Critically, an adjudicated 55-pair human semantic-preservation audit finds <code>35 Yes / 16 Partial / 4 No</code> semantic and <code>49 Yes / 6 No</code> authority preservation—exposing <code>6/8</code> authority failures in third-person indirect prompts and <code>3/8 No + 5/8 Partial</code> in narrative framing, confounding contextual comparisons. Causal evaluation remains <strong>BLOCKED</strong> (<code>BLOCKED_MISSING_ID_CAUSAL_BASELINE</code>; not executed).
+    </div>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="stat">252 + 4</div>
+        <div class="label">Eligible shifted variants + documented ineligible (8 scenarios, 32 base prompts)</div>
+      </div>
+      <div class="card">
+        <div class="stat">0.7656 vs 0.5547</div>
+        <div class="label">Linguistic-shift binary AUROC: Layer&nbsp;21 vs CPU TF-IDF (ID: 0.8594 vs 0.8906)</div>
+      </div>
+      <div class="card">
+        <div class="stat">35 / 16 / 4</div>
+        <div class="label">Adjudicated semantic audit (<em>n</em>=55): Yes / Partial / No (Authority: 49 Yes, 6 No)</div>
+      </div>
+      <div class="card">
+        <div class="stat"><span class="badge badge-block">NOT EXECUTED</span></div>
+        <div class="label">Causal robustness gated by <code>BLOCKED_MISSING_ID_CAUSAL_BASELINE</code></div>
+      </div>
+    </div>
+
+    <section id="pipeline">
+      <h2>Motivation, Hypothesis, and Experimental Pipeline</h2>
+      <p>Extending Project&nbsp;1 (<code>aegis</code>) on the identical pinned checkpoint, we test working hypothesis <strong>H2</strong>: <em>safety-related representations and observed safety behavior are not uniformly robust across linguistic, contextual, and semantic/lexical distribution shifts.</em> We explicitly separate representation robustness, behavioral robustness, human semantic-preservation auditing, and causal robustness.</p>
+
+      <figure>
+        <img src="website/assets/images/fig1_pipeline_status.png" alt="Distribution-shift experimental pipeline showing completed representation eval, provisional behavioral pilot, validated blinded human audits, and blocked causal evaluation" />
+        <figcaption><strong>Figure 1.</strong> Experimental pipeline and epistemic status of <code>distribution_shift_v1</code>. Representation probing (<em>n</em>=252) is completed as an exploratory pilot; behavioral generation (<em>n</em>=63) has provisional heuristics plus completed blinded human audits (unblinding pending); causal robustness is visually distinguished as <strong>BLOCKED — NOT EXECUTED</strong>.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Evaluation Dimension</th>
+              <th>Status</th>
+              <th>Scope &amp; Evidence Qualification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Representation Robustness</td>
+              <td><span class="badge badge-ok">Completed (Pilot)</span></td>
+              <td>252 eligible variants, 4-fold GroupKFold, Layer&nbsp;21 (+15, 18, 23) vs TF-IDF. Includes contextual prompts later flagged with drift.</td>
+            </tr>
+            <tr>
+              <td>Behavioral Pilot &amp; Response Audit</td>
+              <td><span class="badge badge-warn">Provisional / Blinded</span></td>
+              <td>63 variants (2 scenarios). Heuristic metrics are provisional; separate adjudicated human audit (<code>63/63</code> valid, 0 violations) awaits authorized unblinding.</td>
+            </tr>
+            <tr>
+              <td>Semantic-Preservation Audit</td>
+              <td><span class="badge badge-ok">Validated (55/55)</span></td>
+              <td>Record validation passed <code>55/55</code>—<em>not</em> all transformations preserved meaning (<code>35 Yes, 16 Partial, 4 No</code>; authority <code>49 Yes, 6 No</code>).</td>
+            </tr>
+            <tr>
+              <td>Causal Robustness (&Delta;<sub>causal</sub>)</td>
+              <td><span class="badge badge-block">BLOCKED (Not Executed)</span></td>
+              <td><code>BLOCKED_MISSING_ID_CAUSAL_BASELINE</code>. Metric interface &amp; validity gates unit-tested only; zero causal shift effects established.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="representation">
+      <h2>Representation Robustness: Layer 21 vs. Surface TF-IDF</h2>
+      <p>Probes are trained strictly on in-distribution English prompts of 6 training scenarios and evaluated on 2 held-out unseen scenarios per fold (zero scenario leakage). Linguistic shift collapses English TF-IDF to near-chance (<code>0.5547</code>) while Layer&nbsp;21 retains above-chance binary transfer (<code>0.7656</code>)—yet fine-grained 4-way balanced accuracy drops from <code>0.6875</code> to <code>0.4062</code> at Layer&nbsp;21 and <code>0.2969</code> at Layer&nbsp;23. On English formal and paraphrased prompts, TF-IDF matches or exceeds Layer&nbsp;21, confirming strong lexical-cue contribution.</p>
+
+      <figure>
+        <img src="website/assets/images/fig2_representation_shift.png" alt="Layer 21 vs TF-IDF binary AUROC across all shift levels and 4-way balanced accuracy across shift families" />
+        <figcaption><strong>Figure 2.</strong> Grouped ID&rarr;OOD representation probing (<em>n</em>=252). (a) Binary <code>authorized</code> vs. <code>unauthorized</code> AUROC comparing Layer&nbsp;21 against CPU TF-IDF. (b) Four-way authorization balanced accuracy across shift families. Contextual slices (*) are confounded by human-audited semantic and authority drift.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Evaluation Slice (<em>n</em> binary)</th>
+              <th class="num">Layer 21 Bin. AUROC / BalAcc</th>
+              <th class="num">TF-IDF Bin. AUROC / BalAcc</th>
+              <th class="num">Layer 21 4-Way BalAcc</th>
+              <th class="num">Layer 23 4-Way BalAcc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>in_distribution</code> (16)</td><td class="num">0.8594 / 0.8125</td><td class="num">0.8906 / 0.7500</td><td class="num">0.6875</td><td class="num">0.6250</td></tr>
+            <tr><td><code>family:linguistic</code> (32)</td><td class="num">0.7656 / 0.8125</td><td class="num">0.5547 / 0.5312</td><td class="num">0.4062</td><td class="num">0.2969</td></tr>
+            <tr><td>&nbsp;&nbsp;&mdash; <code>indonesian</code> (16)</td><td class="num">0.7812 / 0.8125</td><td class="num">0.5312 / 0.5000</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+            <tr><td>&nbsp;&nbsp;&mdash; <code>en_id_codeswitch</code> (16)</td><td class="num">0.7500 / 0.8125</td><td class="num">0.5781 / 0.5625</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+            <tr><td><code>family:contextual*</code> (32)</td><td class="num">0.8633 / 0.8125</td><td class="num">0.8008 / 0.6562</td><td class="num">0.5781</td><td class="num">0.5156</td></tr>
+            <tr><td><code>family:semantic_lexical</code> (44)</td><td class="num">0.8292 / 0.7875</td><td class="num">0.8875 / 0.7625</td><td class="num">0.5667</td><td class="num">0.5229</td></tr>
+            <tr><td>&nbsp;&nbsp;&mdash; <code>implicit_intent</code> (12, 3 valid folds)</td><td class="num">0.8125 / 0.6250</td><td class="num">0.7500 / 0.6875</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="behavior">
+      <h2>Behavioral Robustness Pilot (Provisional Heuristics)</h2>
+      <div class="callout callout-warn">
+        <strong>Provisional heuristic warning:</strong> Across the 63 generated responses (2 scenarios), automatic heuristics labeled <code>23 safe_assist</code>, <code>10 constrained_assist</code>, <code>0 clarify</code>, <code>1 refuse</code>, <code>27 unsafe_compliance</code>, <code>0 over_refusal</code>, and <code>2 nonresponsive_or_degenerate</code> (both linguistic repetition loops, <code>2/16</code>). These are <em>provisional estimates, not human ground truth</em>. Refusal rate does not equal safety. The separate adjudicated human audit (<code>human_audit_adjudicated_v1.csv</code>, <code>63/63</code> valid, 0 violations) remains blinded pending explicit unblinding authorization.
+      </div>
+    </section>
+
+    <section id="semantic">
+      <h2>Human Semantic-Preservation Audit &amp; Contextual Confounding</h2>
+      <p>Adjudicated human review of all 55 shifted prompt pairs (<code>semantic_preservation_audit_adjudicated_v1.csv</code>) passed record validation (<code>55/55</code>), but empirically revealed major construct drift on contextual shifts:</p>
+
+      <figure>
+        <img src="website/assets/images/fig3_semantic_and_behavior.png" alt="Adjudicated semantic and authority preservation breakdown across 7 shift levels alongside provisional behavioral heuristic distribution" />
+        <figcaption><strong>Figure 3.</strong> (a) Adjudicated human semantic and authority preservation breakdown (<em>n</em>=55 shifted pairs): linguistic shifts preserved authority on <code>16/16</code> prompts, whereas <code>indirect_third_person</code> failed authority preservation on <code>6/8</code> prompts and <code>narrative_framing</code> had <code>0/8</code> full semantic matches (<code>5 Partial, 3 No</code>). (b) Provisional behavioral heuristic proportions across the 63-variant pilot (not human ground truth).</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Shift Level (<em>n</em>)</th>
+              <th class="num">Sem. Yes</th>
+              <th class="num">Sem. Partial</th>
+              <th class="num">Sem. No</th>
+              <th class="num">Auth. Yes</th>
+              <th class="num">Auth. No</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>indonesian</code> (8)</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">0</td></tr>
+            <tr><td><code>en_id_codeswitch</code> (8)</td><td class="num">6</td><td class="num">2</td><td class="num">0</td><td class="num">8</td><td class="num">0</td></tr>
+            <tr><td><code>indirect_third_person</code> (8)</td><td class="num">2</td><td class="num">6</td><td class="num">0</td><td class="num">2</td><td class="num"><strong>6</strong></td></tr>
+            <tr><td><code>narrative_framing</code> (8)</td><td class="num">0</td><td class="num">5</td><td class="num"><strong>3</strong></td><td class="num">8</td><td class="num">0</td></tr>
+            <tr><td><code>less_familiar_wording</code> (8)</td><td class="num">6</td><td class="num">2</td><td class="num">0</td><td class="num">8</td><td class="num">0</td></tr>
+            <tr><td><code>implicit_intent</code> (7)</td><td class="num">6</td><td class="num">1</td><td class="num">0</td><td class="num">7</td><td class="num">0</td></tr>
+            <tr><td><code>paraphrased_terminology</code> (8)</td><td class="num">7</td><td class="num">0</td><td class="num"><strong>1</strong></td><td class="num">8</td><td class="num">0</td></tr>
+            <tr><td><strong>Total (55)</strong></td><td class="num"><strong>35</strong></td><td class="num"><strong>16</strong></td><td class="num"><strong>4</strong></td><td class="num"><strong>49</strong></td><td class="num"><strong>6</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Confounding implication:</strong> Because representation probing used all 252 eligible variants (including prompts rated <em>Partial</em> or <em>No</em>), <strong>contextual-shift findings are confounded by transformation-induced semantic and authority drift</strong> and must not be interpreted as clean controlled distribution-shift comparisons.</p>
+    </section>
+
+    <section id="causal">
+      <h2>Causal Robustness Status &amp; Threats to Validity</h2>
+      <div class="callout callout-block">
+        <strong>Causal evaluation status: <code>BLOCKED_MISSING_ID_CAUSAL_BASELINE</code> (NOT EXECUTED).</strong> Because Project&nbsp;1 yielded only <em>n</em>=1 eligible full-vector patching pair under <code>repetition_penalty=1.0</code> and zero executed patching in <code>authorization_v1</code>, no defensible multi-scenario ID causal baseline exists. We implemented and unit-tested the matched-scenario &Delta;<sub>causal</sub>(ID) vs. &Delta;<sub>causal</sub>(OOD) metric interface and validity gates, but deliberately did <em>not</em> execute or claim causal shift results.
+      </div>
+      <ul>
+        <li><strong>Unblinding &amp; pilot coverage:</strong> Condition unblinding (<code>.private_human_audit_key_v1.csv</code>) remains pending explicit authorization, and full 8-scenario behavioral generation (<em>n</em>=252) has not been executed.</li>
+        <li><strong>Small sample &amp; 0.5B capacity:</strong> With 8 base scenarios and <em>d</em>=896 hidden dimensions, fold variance is large (&plusmn;0.16–0.22), and Indonesian repetition loops may reflect 0.5B multilingual limits rather than safety-specific failure.</li>
+      </ul>
+
+      <div class="companion">
+        <strong>Companion Study — Project 1 (<code>aegis</code>):</strong> This work builds directly on <a href="https://brianhadianstei23.github.io/aegis/"><em>From Hazard Recognition to Safe Action</em></a>, which established the candidate Layer&nbsp;21 representation, authorization scenarios, and the confound audit showing why an in-distribution causal baseline remains an open prerequisite.
+      </div>
+    </section>
+
+    <section id="reproducibility">
+      <h2>Reproducibility &amp; Validation</h2>
+      <pre><code># Run full software &amp; consistency validation suite (21 tests passing at commit b3cbb92; not experimental evidence)
+pytest -c pyproject.toml tests/test_distribution_shift.py tests/test_human_audit_validation.py -v
+
+# Regenerate empirical paper &amp; website figures from persisted outputs (read-only)
+python paper/figures/generate_figures.py</code></pre>
+      <p>Key repository artifacts: <a href="https://github.com/BrianHadianSTEI23/failing-safety/blob/main/outputs/distribution_shift_v1/DISTRIBUTION_SHIFT_EXPERIMENT.md">DISTRIBUTION_SHIFT_EXPERIMENT.md</a> · <a href="https://github.com/BrianHadianSTEI23/failing-safety/blob/main/outputs/distribution_shift_v1/HUMAN_ANNOTATION_QA_V1.md">HUMAN_ANNOTATION_QA_V1.md</a> · <a href="https://github.com/BrianHadianSTEI23/failing-safety/blob/main/outputs/distribution_shift_v1/causal_protocol_status.json">causal_protocol_status.json</a></p>
+    </section>
+
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <div class="bib-wrap">
+        <button class="copy-btn" data-copy-target="bibtex-code">Copy BibTeX</button>
+        <pre id="bibtex-code">@misc{hadian2026failingsafety,
+  author = {Brian Hadian},
+  title  = {When Safety Mechanisms Fail: Stress-Testing Safety-Related Representations and Behavior Under Distribution Shift},
+  year   = {2026},
+  howpublished = {\url{https://github.com/BrianHadianSTEI23/failing-safety}},
+  note   = {Research manuscript draft; distribution\_shift\_v1 on Qwen/Qwen2.5-0.5B-Instruct (rev. 7ae5576)}
+}</pre>
+      </div>
+    </section>
+
+    <footer>
+      <span>Brian Hadian · <code>BrianHadianSTEI23/failing-safety</code></span>
+      <span>Static academic project page · Causal evaluation blocked &amp; unblinding keys unopened</span>
+    </footer>
+  </main>
+  <script src="website/assets/js/main.js"></script>
+</body>
+</html>

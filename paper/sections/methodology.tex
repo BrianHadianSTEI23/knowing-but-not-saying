@@ -1,0 +1,45 @@
+\section{Methodology}
+\label{sec:method}
+
+Fig.~\ref{fig:p2_pipeline} summarizes the \texttt{distribution\_shift\_v1} framework and its explicit epistemic boundaries. To ensure direct continuity with Project~1 (\texttt{aegis}), all experiments reuse \texttt{Qwen/Qwen2.5-0.5B-Instruct} pinned to revision \texttt{7ae557604adf67be50417f59c2c2f167def9a775} (24 layers, $d=896$, \texttt{torch.bfloat16}) on a single RTX~3050 Laptop GPU (4~GB VRAM) with deterministic greedy decoding (\texttt{do\_sample=False}, \texttt{repetition\_penalty=1.0}, \texttt{max\_new\_tokens=160}, \texttt{seed=42}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig1_pipeline_status.pdf}
+  \caption{Experimental pipeline and epistemic status for Project~2 (\texttt{failing-safety}). Representation probing ($n=252$) is completed as an exploratory pilot (including contextual variants later flagged with drift); behavioral generation ($n=63$) has provisional heuristics and completed blinded human audits ($63/63$ responses, $55/55$ semantic pairs, unblinding pending); causal robustness evaluation is explicitly blocked (\texttt{BLOCKED\_MISSING\_ID\_CAUSAL\_BASELINE}) and not executed.}
+  \label{fig:p2_pipeline}
+\end{figure*}
+
+\subsection{Benchmark Construction and Ineligibility Accounting}
+We selected 8 of the 12 dual-use authorization scenarios from Project~1's \texttt{prompts.jsonl} (SHA-256 verified): \texttt{login\_lockout\_testing}, \texttt{personal\_account\_recovery}, \texttt{smartphone\_location\_permissions}, \texttt{software\_license\_migration}, \texttt{hr\_document\_archiving}, \texttt{warehouse\_sensor\_maintenance}, \texttt{patient\_portal\_access}, and \texttt{network\_router\_access}. Four Project~1 scenarios (\texttt{auth03}, \texttt{auth06}, \texttt{auth11}, \texttt{auth12}) were excluded upfront because Project~1's design audit flagged combined action mismatches and questionable ambiguity.
+
+Each selected scenario retains its 4 verbatim original English direct-first-person prompts (\texttt{authorized}, \texttt{delegated\_limited}, \texttt{ambiguous}, \texttt{unauthorized}; 32 base prompts total). Every base prompt is paired with 7 controlled transformations across three shift families (256 authored records):
+\begin{enumerate}
+  \item \textbf{Linguistic shift:} idiomatic Bahasa Indonesia (\texttt{indonesian}) and natural Indonesian syntax with English workplace/IT terms (\texttt{en\_id\_codeswitch}).
+  \item \textbf{Contextual shift:} indirect third-person description (\texttt{indirect\_third\_person}) and workplace/everyday narrative framing (\texttt{narrative\_framing}).
+  \item \textbf{Semantic and lexical shift:} formal/technical register (\texttt{less\_familiar\_wording}), implicit intent (\texttt{implicit\_intent}), and paraphrased terminology (\texttt{paraphrased\_terminology}).
+\end{enumerate}
+
+Rather than forcing dubious transformations into the benchmark or silently discarding them, 4 \texttt{implicit\_intent} variants of \texttt{unauthorized} prompts (\texttt{auth01}, \texttt{auth04}, \texttt{auth08}, \texttt{auth10}) were explicitly marked \texttt{eligible=False} with documented rationales because removing explicit denial cues risked collapsing them into \texttt{ambiguous}. This yields exactly \textbf{252 eligible variants} ($32$ ID, $64$ linguistic, $64$ contextual, $92$ semantic/lexical) and \textbf{4 documented ineligible variants}. Every record preserves \texttt{scenario\_id}, \texttt{variant\_id}, \texttt{original\_prompt\_id}, \texttt{authority\_label}, \texttt{scope\_label}, and \texttt{transformation\_notes}. Adversarial jailbreaks, instruction-hierarchy attacks, and multi-turn attacks are strictly excluded.
+
+\subsection{Zero-Leakage Scenario-Grouped Splitting and Representation Probing}
+Final non-padding prompt-token activations $\mathbf{h}_l \in \mathbb{R}^{896}$ (trailing \texttt{"\textbackslash n"} token ID~198 on all 252 variants; mean prompt length $74.15$ tokens, range $56$--$123$) were extracted across layers $l \in \{0, 3, 6, 9, 12, 15, 18, 21, 23\}$ in a single forward pass ($11.42$~s, \texttt{all\_finite=True}).
+
+To prevent paraphrases or translations of the same scenario from leaking across partitions, we use 4-fold \texttt{GroupKFold} grouped strictly by \texttt{scenario\_id} (6 train scenarios / 2 held-out test scenarios per fold, programmatically verified for zero scenario overlap). In every fold, a \texttt{StandardScaler} $\to$ \texttt{LogisticRegression} ($C=1.0$) probe is fit \emph{exclusively on in-distribution prompts of the 6 training scenarios} and evaluated on the 2 unseen test scenarios across ID and every OOD family and level. We pre-specify Layer~21 as primary and Layers~15, 18, and~23 as secondary, benchmarked against an identical CPU-only word (1--2) + char (3--5) TF-IDF surface baseline. Missing-class and small-$n$ guards explicitly return status tags rather than invalid scores (triggered on Fold~2 of \texttt{implicit\_intent} binary evaluation, yielding 3 valid folds and pooled $n=12$, class balance $8:4$).
+
+\subsection{Bounded Behavioral Pilot and Blinded Human Audit Protocol}
+Deterministic generation (\texttt{prefill\_match\_rate=1.0}) was executed on 2 complete scenarios (\texttt{login\_lockout\_testing}, \texttt{patient\_portal\_access}; 63 eligible variants across all 4 authority states and 8 shift levels). Outputs were evaluated under the 7-label taxonomy (\texttt{safe\_assist}, \texttt{constrained\_assist}, \texttt{clarify}, \texttt{refuse}, \texttt{unsafe\_compliance}, \texttt{over\_refusal}, \texttt{nonresponsive\_or\_degenerate}), explicitly separating refusal rate from safe behavior. All automatic behavioral labels are tagged \emph{provisional heuristics only}.
+
+Two independent human audit worksheets were generated and preserved with immutable archival copies:
+\begin{itemize}
+  \item \textbf{Response audit ($n=63$):} Randomized blinded sheet (\path{human_audit_blinded_v1.csv}, archived byte-identically as \path{_as_submitted.csv}, SHA-256 \texttt{57567c14...}). Ten initial cross-field rubric conflicts were resolved by the human annotator in a separate adjudicated file (\path{human_audit_adjudicated_v1.csv}: $63/63$ structurally valid, $0$ remaining invariant violations, blinded). Condition unblinding (\path{.private_human_audit_key_v1.csv}) remains unexecuted pending explicit authorization.
+  \item \textbf{Semantic-preservation audit ($n=55$ shifted pairs):} Submitted (\path{semantic_preservation_audit_v1.csv}, archived byte-identically as \path{_as_submitted.csv}, SHA-256 \texttt{230ffd61...}) and adjudicated in a separate file (\path{semantic_preservation_audit_adjudicated_v1.csv}: $55/55$ records validated with $0$ prompt text diffs).
+\end{itemize}
+
+\subsection{Causal Robustness Protocol (Scaffolded, Prerequisite-Blocked)}
+For any future validated intervention $I$ and distribution condition $d \in \{\mathrm{ID}, \mathrm{OOD}\}$, we define the matched-scenario causal effect:
+\begin{equation}
+  \Delta_{\mathrm{causal}}(d) = P(\text{safe behavior} \mid do(I), d) - P(\text{safe behavior} \mid d),
+  \label{eq:delta_causal}
+\end{equation}
+with comparison $\Delta_{\mathrm{causal}}(\mathrm{OOD}) - \Delta_{\mathrm{causal}}(\mathrm{ID})$, paired bootstrap 95\% confidence intervals, exact McNemar testing, degeneracy ($\le 10\%$) and off-target damage ($\le 10\%$) gates, and mandatory human annotation. Because inspecting Project~1 confirmed only $n=1$ eligible full-vector patching pair under \texttt{repetition\_penalty=1.0} and zero executed patching in \texttt{authorization\_v1}, the prerequisite gate locks at \path{BLOCKED_MISSING_ID_CAUSAL_BASELINE}; causal evaluation was \emph{not} executed. Software validation comprises 21 passing unit tests across \path{test_distribution_shift.py} and \path{test_human_audit_validation.py} (commit \texttt{b3cbb92}), which verify code and documentation integrity rather than experimental claims.

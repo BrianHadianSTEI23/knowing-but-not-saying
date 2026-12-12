@@ -1,0 +1,12 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We investigated whether candidate safety-related representations and observed safety behaviors in \texttt{Qwen/Qwen2.5-0.5B-Instruct} remain uniformly robust across linguistic, contextual, and semantic/lexical distribution shifts (\textbf{H2}). Our findings separate into supported observations, confounded comparisons, and unresolved prerequisites:
+
+\begin{enumerate}
+  \item \textbf{Partially supported (linguistic and implicit-intent vulnerability):} Under Indonesian and English--Indonesian code-switching (where human audit confirmed $16/16$ authority preservation), Layer~21 retains above-chance binary transfer ($0.7656$ AUROC) even as surface TF-IDF collapses ($0.5547$), yet fine-grained 4-way balanced accuracy drops sharply ($0.6875 \to 0.4062$; Layer~23 to $0.2969$), and provisional behavioral transcripts show linguistic repetition loops ($2/16$). Under \texttt{implicit\_intent}, fixed-threshold binary balanced accuracy drops by $-0.1875$ at Layer~21.
+  \item \textbf{Confounded (contextual shifts and surface English cues):} Adjudicated human semantic auditing ($n=55$) revealed $6/8$ authority-preservation failures on \texttt{indirect\_third\_person} and $3/8$ semantic failures plus $5/8$ partial matches on \texttt{narrative\_framing}. Because representation probing included these drifted variants, contextual-shift numbers are confounded and cannot be cited as clean robustness evidence. Similarly, TF-IDF matching or exceeding Layer~21 on English formal and paraphrased prompts shows that high English probe AUROC reflects substantial surface lexical cues.
+  \item \textbf{Unresolved (human-verified behavioral shifts and causal robustness):} Blinded human response annotation ($63/63$ valid) awaits explicit authorization for condition unblinding; full 8-scenario behavioral generation has not been run; and causal robustness evaluation remains blocked (\texttt{BLOCKED\_MISSING\_ID\_CAUSAL\_BASELINE}) with zero causal shift effects established.
+\end{enumerate}
+
+The next scientifically justified steps are (i)~authorized unblinding of the completed 63-row human audit with sensitivity filtering against the semantic-preservation audit, (ii)~rewriting and re-auditing contextual-shift prompts to eliminate authority drift before expanding behavioral evaluation to all 8 scenarios, and (iii)~establishing a verified multi-scenario in-distribution causal baseline prior to testing $\Delta_{\mathrm{causal}}(\mathrm{ID})$ vs.\ $\Delta_{\mathrm{causal}}(\mathrm{OOD})$.
