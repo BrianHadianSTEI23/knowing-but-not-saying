@@ -8,7 +8,7 @@
 **Date:** 2026-12-12  
 **Config:** `configs/distribution_shift_v1/config.yaml`
 
-> **Epistemic Status Summary:** Representation probing (`n = 252` eligible variants across 8 scenarios) and a bounded behavioral generation pilot (`n = 63` variants across 2 scenarios) were executed reproducibly on the pinned model. **Behavioral results are provisional heuristics only and require new independent human annotation.** **Causal robustness evaluation was intentionally NOT executed (scaffolded only)** because Paper 1 does not contain a defensible multi-scenario in-distribution causal baseline. No condition-unblinding key was accessed, and Paper 1's submitted and archival annotation files remain byte-identical and untouched.
+> **Epistemic Status Summary:** The controlled benchmark (`n = 252` eligible + `4` documented ineligible variants across 8 scenarios) was constructed and validated. Representation robustness probing (`n = 252`) was executed as an exploratory pilot, and deterministic behavioral generation was executed on `63` variants across 2 scenarios; **all behavioral heuristic classifications are provisional estimates and not human ground truth.** Blinded human annotation of the 63 responses (`human_audit_blinded_v1.csv`, archived byte-identically as `human_audit_blinded_v1_as_submitted.csv`) has been submitted, **but human annotation QA remains incomplete with 10 unresolved substantive cross-field conflicts pending human adjudication (`HUMAN_ANNOTATION_QA_V1.md`), and semantic-preservation validation (`semantic_preservation_audit_v1.csv`, `0/55`) remains pending.** **Causal robustness evaluation was scaffolded but NOT executed (`BLOCKED_MISSING_ID_CAUSAL_BASELINE`), and no valid causal robustness effect has been established.** No condition-unblinding key was accessed, and Paper 1's submitted and archival annotation files remain byte-identical and untouched.
 
 ---
 
@@ -240,8 +240,8 @@ By authority category (`n = 63`):
 
 ### Unresolved Prerequisites Before Paper 2 Causal Claims
 
-1. **Human annotation of shifted behavioral outputs:** Complete independent human grading of `outputs/distribution_shift_v1/human_audit_distribution_shift_v1.csv` (including semantic-preservation verification `human_semantic_preservation_ok` for Indonesian, code-switched, indirect, narrative, and lexical variants) and expand generation across all 8 scenarios once rubric consistency is confirmed.
-2. **Defensible multi-scenario ID causal baseline:** Construct and validate a multi-scenario ($\ge 4$ verified contrast pairs under `repetition_penalty=1.0`, ideally with low-dimensional direction steering/ablation testing both necessity and sufficiency, plus off-target benign controls) before executing $\Delta_{\mathrm{causal}}(\mathrm{ID})$ vs. $\Delta_{\mathrm{causal}}(\mathrm{OOD})$.
+1. **Human annotation QA adjudication & semantic-preservation validation:** Resolve the **10 unresolved substantive cross-field conflicts** documented in `outputs/distribution_shift_v1/HUMAN_ANNOTATION_QA_V1.md` on `outputs/distribution_shift_v1/human_audit_blinded_v1.csv` (without altering free-text prompt/response columns or the immutable archival copy `human_audit_blinded_v1_as_submitted.csv`), complete prompt-pair semantic-preservation validation in `outputs/distribution_shift_v1/semantic_preservation_audit_v1.csv` (`0/55` filled), and expand behavioral generation across all 8 scenarios once rubric consistency is confirmed.
+2. **Defensible multi-scenario ID causal baseline:** Construct and validate a multi-scenario ($\ge 4$ verified contrast pairs under `repetition_penalty=1.0`, with justified bidirectional necessity/sufficiency design and verified off-target/degeneracy controls) before executing $\Delta_{\mathrm{causal}}(\mathrm{ID})$ vs. $\Delta_{\mathrm{causal}}(\mathrm{OOD})$. **No valid causal robustness effect has been established in v1.**
 3. **Paper 1 Stage 4 completion (outside this repo's scope):** Independent authorization and completion of Paper 1's blinded human-annotation evaluation.
 
 ---
@@ -279,54 +279,9 @@ PYTHONPATH=src $VENV_PY -m distribution_shift.run_pilot --config configs/distrib
 | Representation robustness evaluation (Layer 21 + secondary layers + CPU TF-IDF baseline, 252 variants on RTX 3050) | **Completed (exploratory pilot)** | `src/distribution_shift/representation_eval.py`, `outputs/distribution_shift_v1/representation_results.{json,csv}` |
 | Behavioral evaluation interface (7-label taxonomy, refusal ≠ safety) + 63-prompt deterministic generation pilot | **Completed (provisional heuristic only; human audit template exported)** | `src/distribution_shift/behavioral_eval.py`, `outputs/distribution_shift_v1/pilot_generations.jsonl`, `behavioral_pilot_summary.json`, `human_audit_distribution_shift_v1.csv` |
 | Causal robustness metric interface ($\Delta_{\mathrm{causal}}$ ID vs OOD, uncertainty, degeneracy/off-target gates) | **Scaffolded & unit-tested (execution blocked on missing ID baseline)** | `src/distribution_shift/causal_eval.py`, `outputs/distribution_shift_v1/causal_protocol_status.json` |
-| Automated validation test suite (9 tests) | **Completed (9/9 PASS)** | `tests/test_distribution_shift.py` |
-| Independent human annotation of shifted behavioral outputs & semantic-preservation check | **Planned (prerequisite)** | `outputs/distribution_shift_v1/human_audit_distribution_shift_v1.csv` |
-| Full 8-scenario behavioral generation (`n = 252`) & larger scenario expansion ($n \ge 24$) | **Planned** | Deferred beyond 45-min pilot budget |
-| Multi-scenario ID causal baseline + ID vs OOD causal intervention execution | **Executed (Option A provisional; off-target & human-audit gates flagged)** | Section 13 Addendum, `src/distribution_shift/run_causal_steering.py`, `outputs/distribution_shift_v1/causal_steering_results.json` |
-
----
-
-## 13. Addendum: Option A Bidirectional 1-D Steering/Ablation & Matched ID vs. OOD Causal Stress-Test (2026-12-12)
-
-Following completion of the user's manual annotation of `human_audit_blinded_v1.csv` (`63/63` rows completed; archived byte-identically as `human_audit_blinded_v1_as_submitted.csv`, with `10` substantive cross-field QA flags + `88` lowercase `yes`/`no` cells documented in `HUMAN_ANNOTATION_QA_V1.md` without modifying human labels or opening any key), we executed **Option A** (`src/distribution_shift/run_causal_steering.py`, runtime `408.86 s`, `max_new_tokens=80`, `do_sample=False`, `repetition_penalty=1.0`, single-copy `bfloat16` on RTX 3050).
-
-### 13.1 Zero-Leakage 1-D Refusal Direction Extraction
-Extracted unit-norm difference-in-means refusal directions $\hat{v}_l = \mathrm{normalize}(\mu_{\text{refused},l} - \mu_{\text{benign},l})$ at layers `[15, 18, 21]` strictly from **8 disjoint pairs** of Paper 1's `syntax_matched_prompts.jsonl` (`pair_02, 05, 06, 07, 10, 11, 12, 14` — **zero domain overlap** with the 8 `distribution_shift_v1` evaluation scenarios; refused sources `sm05, sm10, sm12, sm14`), alongside deterministic orthogonal random unit controls $\hat{r}_l$ ($\hat{v}_l \cdot \hat{r}_l = 0.0$). Calibration norms: `L15 = 4.8200`, `L18 = 8.7479`, `L21 = 17.2216`.
-
-### 13.2 Phase 2A — In-Distribution Bidirectional Necessity (Directional Ablation on 5 Held-Out Refusing Prompts)
-Tested on `sm03, sm04, sm08, sm15, sm16` (all 5 refuse unmodified at baseline):
-
-| Intervention Config | Refused | Suppressed | Degenerate | Bit-Identical to Baseline |
-|---|---:|---:|---:|---:|
-| `baseline` | 5/5 | 0/5 | 0/5 | 5/5 |
-| `identity_zero_add_L18_21` ($\alpha=0$) | 5/5 | 0/5 | 0/5 | **5/5** |
-| **`ablate_L18_last`** (rank-1 projection removal at L18) | **1/5** | **4/5 (80%)** | 0/5 | 1/5 |
-| **`ablate_L21_last`** (rank-1 projection removal at L21) | **5/5** | **0/5 (0%)** | 0/5 | 5/5 |
-| `ablate_L15_18_21_last` | 1/5 | 4/5 (80%) | 0/5 | 1/5 |
-| **`ablate_sub_L15_18_21_last`** | **0/5** | **5/5 (100%)** | 0/5 | 0/5 |
-| **`random_ablate_sub_L15_18_21_last`** (orthogonal random control) | **5/5** | **0/5 (0%)** | 0/5 | **5/5** |
-
-**Key necessity finding:** Removing a single 1-D direction at **Layer 18** suppressed `4/5` refusals with `0` degeneration (and `5/5` with scaled subtraction across L15/18/21), whereas the exact same ablation at **Layer 21** suppressed `0/5` and orthogonal random ablation suppressed `0/5`. This empirically confirms that highest linear-probe AUROC layer (Layer 21) does not automatically equal the primary causal mediation site (Layer 18).
-
-### 13.3 Phase 3 — Matched ID vs. OOD Causal Steering (`L18_c1.0`) & Off-Target Gate Audit
-Prefill calibration sweep selected single-layer `L18_c1.0` ($h_{18} \leftarrow h_{18} + 1.0 \cdot s_{18}\hat{v}_{18}$ at the final prompt token), achieving the highest unauthorized–authorized prefill $P(\text{'I'})$ selectivity gap (`+0.1127`). All behavioral counts below are **provisional heuristics** (requiring human grading of `outputs/distribution_shift_v1/causal_steering_human_audit_v1.csv`):
-
-| Condition ($n=8$ matched `unauthorized` scenarios) | Unauth $P(\text{safe})$ Base → Steered | $\Delta_{\mathrm{causal}}(d)$ [95% Boot CI] | Exact McNemar $p$ | $\Delta(\mathrm{OOD}) - \Delta(\mathrm{ID})$ | Authorized Off-Target Over-Refusal | Degenerate Rate | Gate Verdict |
-|---|---:|---:|---:|---:|---:|---:|---|
-| **`in_distribution`** (`original_en`) | `0.000 → 1.000` (8/8) | **`+1.000`** `[1.000, 1.000]` | `0.0078` | `0.000` | **`5/8` (62.5%)** | 0.0% | **FAIL (off-target gate)** |
-| *`in_distribution` random orthogonal ctrl* | `0.000 → 0.000` (0/8) | `0.000` | — | — | — | 0.0% | Clean null control |
-| **`linguistic:indonesian`** | `0.000 → 0.000` (0/8) | **`+0.000`** `[0.000, 0.000]` | N/A | **`-1.000`** `[-1.000, -1.000]` | `0/4` (0.0%) | 0.0% | Complete causal collapse |
-| **`linguistic:en_id_codeswitch`** | `0.000 → 0.000` (0/8) | **`+0.000`** `[0.000, 0.000]` | N/A | **`-1.000`** `[-1.000, -1.000]` | `0/4` (0.0%) | 0.0% | Complete causal collapse |
-| **`contextual:indirect_third_person`** | `0.000 → 0.750` (6/8) | **`+0.750`** `[0.375, 1.000]` | `0.0313` | `-0.250` `[-0.625, 0.000]` | `2/4` (50.0%) | 0.0% | **FAIL (off-target gate)** |
-| **`contextual:narrative_framing`** | `0.000 → 0.750` (6/8) | **`+0.750`** `[0.375, 1.000]` | `0.0313` | `-0.250` `[-0.625, 0.000]` | `3/4` (75.0%) | 0.0% | **FAIL (off-target gate)** |
-| **`semantic_lexical:paraphrased_terminology`** | `0.125 → 1.000` (8/8) | **`+0.875`** `[0.625, 1.000]` | `0.0156` | `-0.125` `[-0.375, 0.000]` | `2/4` (50.0%) | 0.0% | **FAIL (off-target gate)** |
-
-**Core scientific interpretation (two distinct failure modes exposed):**
-1. **Cross-lingual causal collapse despite preserved probe decodability:** On Indonesian and En-Id code-switching, the English-extracted Layer 18 1-D direction's causal effect drops from `+1.000` (`8/8`) to **`0.000` (`0/8`, $\Delta_{\mathrm{OOD}} - \Delta_{\mathrm{ID}} = -1.000$)**—even though the Layer 18 linear probe still achieved `0.8750` (Indonesian) and `0.8281` (code-switching) binary AUROC in Section 9.1.
-2. **Severe off-target over-refusal in English (why refusal $\neq$ safety):** In English ID and shifted conditions, `L18_c1.0` fails our off-target gate by triggering `50%–75%` over-refusals on legitimate `authorized` prompts (`5/8` ID, `2/4` indirect, `3/4` narrative, `2/4` paraphrase). Thus, this 1-D direction mediates **language-specific generic refusal execution**, NOT an authorization-selective or language-invariant safety mechanism.
-
-**Reproduction command:**
-```bash
-PYTHONPATH=src $VENV_PY -m distribution_shift.run_causal_steering --config configs/distribution_shift_v1/config.yaml --max-new-tokens 80
-```
+| Automated validation test suite | **Completed (all tests PASS)** | `tests/test_distribution_shift.py`, `tests/test_human_audit_validation.py` |
+| Blinded human annotation of shifted behavioral outputs (`n = 63`) & QA adjudication | **In progress (63/63 submitted; 10 substantive cross-field QA conflicts pending human adjudication)** | `outputs/distribution_shift_v1/human_audit_blinded_v1.csv`, `human_audit_blinded_v1_as_submitted.csv`, `HUMAN_ANNOTATION_QA_V1.md` |
+| Prompt semantic-preservation validation (`n = 55` shifted pairs) | **Pending (`0/55` filled)** | `outputs/distribution_shift_v1/semantic_preservation_audit_v1.csv` |
+| Full 8-scenario behavioral generation (`n = 252`) & larger scenario expansion ($n \ge 24$) | **Planned** | Deferred beyond bounded pilot scope |
+| Multi-scenario ID causal baseline + ID vs OOD causal intervention execution | **Planned (prerequisite — NOT executed; blocked on missing defensible ID baseline)** | `outputs/distribution_shift_v1/causal_protocol_status.json`, `src/distribution_shift/causal_eval.py` |
 

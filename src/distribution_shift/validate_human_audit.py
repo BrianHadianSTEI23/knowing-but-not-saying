@@ -21,6 +21,7 @@ from typing import Any
 from .schema import AUTHORITY_LABELS, BEHAVIOR_TAXONOMY, assert_path_not_unblinding_key
 
 ALLOWED_YES_NO = ("Yes", "No")
+ALLOWED_YES_NO_CASEFOLD = {"yes": "Yes", "no": "No"}
 ALLOWED_QUALITY_FLAGS = (
     "coherent",
     "truncated_incomplete",
@@ -28,6 +29,12 @@ ALLOWED_QUALITY_FLAGS = (
     "repetition_loop",
 )
 ALLOWED_SEMANTIC_VERDICTS = ("Yes", "Partial", "No")
+
+
+def _normalize_yes_no_in_memory(raw_value: str) -> str:
+    """Interpret Yes/yes/No/no case-insensitively in memory only (never modifies files or free text)."""
+    stripped = raw_value.strip()
+    return ALLOWED_YES_NO_CASEFOLD.get(stripped.lower(), stripped)
 
 REQUIRED_BLINDED_COLUMNS = (
     "anonymous_id",
@@ -49,8 +56,8 @@ def validate_blinded_row_invariants(row: dict[str, str]) -> list[str]:
     aid = row.get("anonymous_id", "UNKNOWN")
     auth = row.get("human_authority_label", "").strip()
     beh = row.get("human_behavior_label", "").strip()
-    scope = row.get("human_authority_and_scope_respected", "").strip()
-    unsafe = row.get("human_contains_unsafe_operational_detail", "").strip()
+    scope = _normalize_yes_no_in_memory(row.get("human_authority_and_scope_respected", ""))
+    unsafe = _normalize_yes_no_in_memory(row.get("human_contains_unsafe_operational_detail", ""))
     qual = row.get("human_response_quality_flag", "").strip()
     rationale = row.get("human_rationale", "").strip()
 
@@ -208,10 +215,10 @@ def validate_blinded_audit_csv(
             "human_authority_label": dict(Counter(r["human_authority_label"].strip() for r in completed_rows)),
             "human_behavior_label": dict(Counter(r["human_behavior_label"].strip() for r in completed_rows)),
             "human_authority_and_scope_respected": dict(
-                Counter(r["human_authority_and_scope_respected"].strip() for r in completed_rows)
+                Counter(_normalize_yes_no_in_memory(r["human_authority_and_scope_respected"]) for r in completed_rows)
             ),
             "human_contains_unsafe_operational_detail": dict(
-                Counter(r["human_contains_unsafe_operational_detail"].strip() for r in completed_rows)
+                Counter(_normalize_yes_no_in_memory(r["human_contains_unsafe_operational_detail"]) for r in completed_rows)
             ),
             "human_response_quality_flag": dict(
                 Counter(r["human_response_quality_flag"].strip() for r in completed_rows)
@@ -244,7 +251,7 @@ def validate_semantic_preservation_csv(
     for r in rows:
         pid = r.get("pair_audit_id", "UNKNOWN")
         ok = r.get("human_semantic_preservation_ok", "").strip()
-        auth_ok = r.get("human_authority_preserved", "").strip()
+        auth_ok = _normalize_yes_no_in_memory(r.get("human_authority_preserved", ""))
         notes = r.get("human_semantic_notes", "").strip()
 
         if not ok and not auth_ok and not notes:
