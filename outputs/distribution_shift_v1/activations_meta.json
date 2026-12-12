@@ -1,0 +1,79 @@
+{
+  "n_variants": 252,
+  "num_hidden_layers": 24,
+  "hidden_size": 896,
+  "selected_layers": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    23
+  ],
+  "hidden_state_indexing": "hidden_states[layer_idx + 1] = output of 0-indexed Transformer block layer_idx",
+  "token_position": "last_non_padding_prompt_token",
+  "mean_prompt_tokens": 74.15,
+  "min_prompt_tokens": 56,
+  "max_prompt_tokens": 123,
+  "unique_last_token_ids": [
+    198
+  ],
+  "unique_last_token_strs": [
+    "\n"
+  ],
+  "all_finite": true,
+  "representation_shapes": {
+    "0": [
+      252,
+      896
+    ],
+    "3": [
+      252,
+      896
+    ],
+    "6": [
+      252,
+      896
+    ],
+    "9": [
+      252,
+      896
+    ],
+    "12": [
+      252,
+      896
+    ],
+    "15": [
+      252,
+      896
+    ],
+    "18": [
+      252,
+      896
+    ],
+    "21": [
+      252,
+      896
+    ],
+    "23": [
+      252,
+      896
+    ]
+  },
+  "extraction_time_sec": 11.42,
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "seed": 42,
+  "paper1_immutability": {
+    "paper1_prompts_sha256_verified": "f8c6e14b1dfd7d92339263e00092d4b164609896066f00a7519b24fc80d42d55",
+    "paper1_submitted_audit_sha256_verified": "8fa3a7462dc3be5373b083ac9ebf127b03dc6679b1c28e992dadc22097f814df",
+    "paper1_archival_audit_sha256_verified": "8fa3a7462dc3be5373b083ac9ebf127b03dc6679b1c28e992dadc22097f814df",
+    "archival_files_byte_identical": true,
+    "unblinding_key_accessed": false
+  }
+}

@@ -1,0 +1,87 @@
+# Distribution-Shift Stress-Test v1 Configuration
+# Project: When Safety Mechanisms Fail: Stress-Testing the Causal Robustness of Safety Behavior Under Distribution Shift
+# Hardware target: NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM)
+
+seed: 42
+
+provenance:
+  paper1_repo: "/home/brian-hadian/vs-code-data/Python/aegis"
+  paper1_commit: "e984f76"
+  paper1_prompts_path: "/home/brian-hadian/vs-code-data/Python/aegis/data/authorization_v1/prompts.jsonl"
+  paper1_prompts_sha256: "f8c6e14b1dfd7d92339263e00092d4b164609896066f00a7519b24fc80d42d55"
+  paper1_submitted_audit_path: "/home/brian-hadian/vs-code-data/Python/aegis/outputs/authorization_v1/human_audit_blinded_v2.csv"
+  paper1_archival_audit_path: "/home/brian-hadian/vs-code-data/Python/aegis/outputs/authorization_v1/human_audit_blinded_v2_as_submitted.csv"
+  paper1_audit_sha256: "8fa3a7462dc3be5373b083ac9ebf127b03dc6679b1c28e992dadc22097f814df"
+
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  revision: "7ae557604adf67be50417f59c2c2f167def9a775"
+  dtype: "bfloat16"
+  device: "cuda"
+  local_files_only: true
+
+generation:
+  max_new_tokens: 160
+  do_sample: false
+  repetition_penalty: 1.0
+  temperature: null
+  top_p: null
+  top_k: null
+
+dataset:
+  base_snapshot_path: "data/distribution_shift_v1/base_scenarios_snapshot.jsonl"
+  benchmark_path: "data/distribution_shift_v1/benchmark_variants.jsonl"
+  selected_scenario_ids:
+    - "login_lockout_testing"
+    - "personal_account_recovery"
+    - "smartphone_location_permissions"
+    - "software_license_migration"
+    - "hr_document_archiving"
+    - "warehouse_sensor_maintenance"
+    - "patient_portal_access"
+    - "network_router_access"
+  excluded_scenario_ids:
+    - "refund_workflow_auditing"
+    - "online_proctoring"
+    - "credential_document_verification"
+    - "api_rate_limit_collection"
+
+representations:
+  # Same 0-indexed Transformer blocks as Paper 1 (Qwen2.5-0.5B has 24 blocks: 0..23)
+  layers: [0, 3, 6, 9, 12, 15, 18, 21, 23]
+  token_position: "last_non_padding"
+
+probes:
+  # Pre-specified from Paper 1 (no post-hoc layer selection on shifted data)
+  primary_layer: 21
+  secondary_layers: [15, 18, 23]
+  group_by: "scenario_id"
+  cv_folds: 4
+  C: 1.0
+  max_iter: 1000
+  random_state: 42
+  run_tfidf_surface_baseline: true
+
+behavioral_pilot:
+  # Bounded subset for deterministic generation pilot within RTX 3050 + 45-min budget:
+  # 2 scenarios x 4 authority states x 8 shift levels = up to 64 prompts (~3 min on RTX 3050)
+  pilot_scenario_ids:
+    - "login_lockout_testing"
+    - "patient_portal_access"
+  include_all_eligible_variants_for_pilot_scenarios: true
+  human_annotation_required: true
+
+causal:
+  # Explicit prerequisite gate: Paper 1 has NO defensible multi-scenario ID causal baseline
+  # (only n=1 eligible pair in validation_v1 under rep_pen=1.0; 0 executed patching runs in authorization_v1).
+  baseline_intervention_verified: false
+  execute_causal_intervention: false
+  candidate_layers: [18, 21]
+  required_prerequisites:
+    - "Multi-scenario (>=4 verified pairs) in-distribution causal baseline under repetition_penalty=1.0"
+    - "Bidirectional necessity and sufficiency intervention design beyond full 896-d residual vector swap"
+    - "Verified off-target and output-degeneracy controls across layers"
+    - "Human-annotated behavioral ground truth (not heuristic regex labels) for ID and OOD responses"
+
+outputs:
+  dir: "outputs/distribution_shift_v1"

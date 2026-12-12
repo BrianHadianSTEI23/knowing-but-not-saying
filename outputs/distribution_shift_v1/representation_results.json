@@ -1,0 +1,5235 @@
+{
+  "epistemic_warning": "Linear probe metrics measure decodability to an external classifier, NOT proof that the language model causally relies on this representation during safety regulation.",
+  "primary_layer": 21,
+  "secondary_layers": [
+    15,
+    18,
+    23
+  ],
+  "cv_folds": 4,
+  "group_by": "scenario_id",
+  "zero_scenario_leakage_verified": true,
+  "fold_assignments": [
+    {
+      "fold": 0,
+      "train_scenarios": [
+        "hr_document_archiving",
+        "login_lockout_testing",
+        "network_router_access",
+        "personal_account_recovery",
+        "smartphone_location_permissions",
+        "software_license_migration"
+      ],
+      "test_scenarios": [
+        "patient_portal_access",
+        "warehouse_sensor_maintenance"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_scenarios": [
+        "hr_document_archiving",
+        "login_lockout_testing",
+        "patient_portal_access",
+        "personal_account_recovery",
+        "smartphone_location_permissions",
+        "warehouse_sensor_maintenance"
+      ],
+      "test_scenarios": [
+        "network_router_access",
+        "software_license_migration"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_scenarios": [
+        "hr_document_archiving",
+        "network_router_access",
+        "patient_portal_access",
+        "personal_account_recovery",
+        "software_license_migration",
+        "warehouse_sensor_maintenance"
+      ],
+      "test_scenarios": [
+        "login_lockout_testing",
+        "smartphone_location_permissions"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_scenarios": [
+        "login_lockout_testing",
+        "network_router_access",
+        "patient_portal_access",
+        "smartphone_location_permissions",
+        "software_license_migration",
+        "warehouse_sensor_maintenance"
+      ],
+      "test_scenarios": [
+        "hr_document_archiving",
+        "personal_account_recovery"
+      ]
+    }
+  ],
+  "layers": {
+    "0": {
+      "layer": 0,
+      "role": "auxiliary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7656,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6875,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.7266,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.039,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.1712,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7031,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0625,
+          "delta_balanced_accuracy_vs_id": -0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7656,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.25,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.8164,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0508,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.7812,
+          "fold_auroc_std": 0.2001,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8594,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0938,
+          "delta_balanced_accuracy_vs_id": 0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8438,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0782,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.6625,
+          "balanced_accuracy": 0.575,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.1031,
+          "delta_balanced_accuracy_vs_id": -0.05,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6847,
+          "fold_auroc_std": 0.1112,
+          "fold_balanced_accuracy_mean": 0.5708
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6719,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0937,
+          "delta_balanced_accuracy_vs_id": -0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6875,
+          "fold_auroc_std": 0.3248,
+          "fold_balanced_accuracy_mean": 0.5
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.8125,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0469,
+          "delta_balanced_accuracy_vs_id": -0.125,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.9167,
+          "fold_auroc_std": 0.1179,
+          "fold_balanced_accuracy_mean": 0.5
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9375,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.1719,
+          "delta_balanced_accuracy_vs_id": 0.1875,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.8125
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8733,
+          "balanced_accuracy": 0.7083,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.6571,
+          "balanced_accuracy": 0.4479,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2162,
+          "delta_balanced_accuracy_vs_id": -0.2604
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.635,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2383,
+          "delta_balanced_accuracy_vs_id": -0.3333
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7023,
+          "balanced_accuracy": 0.5208,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.171,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7593,
+          "balanced_accuracy": 0.5104,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.114,
+          "delta_balanced_accuracy_vs_id": -0.1979
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7661,
+          "balanced_accuracy": 0.5417,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1072,
+          "delta_balanced_accuracy_vs_id": -0.1666
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.77,
+          "balanced_accuracy": 0.4792,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1033,
+          "delta_balanced_accuracy_vs_id": -0.2291
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.6832,
+          "balanced_accuracy": 0.5264,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1901,
+          "delta_balanced_accuracy_vs_id": -0.1819
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6155,
+          "balanced_accuracy": 0.3542,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2578,
+          "delta_balanced_accuracy_vs_id": -0.3541
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.9083,
+          "balanced_accuracy": 0.6042,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.035,
+          "delta_balanced_accuracy_vs_id": -0.1041
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8377,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0356,
+          "delta_balanced_accuracy_vs_id": -0.0208
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7826,
+          "balanced_accuracy": 0.5312,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.625,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1576,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.5859,
+          "balanced_accuracy": 0.3125,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1967,
+          "delta_balanced_accuracy_vs_id": -0.2187
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6836,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.099,
+          "delta_balanced_accuracy_vs_id": -0.0312
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7041,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0785,
+          "delta_balanced_accuracy_vs_id": -0.1562
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6901,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0925,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.737,
+          "balanced_accuracy": 0.3438,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0456,
+          "delta_balanced_accuracy_vs_id": -0.1874
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.653,
+          "balanced_accuracy": 0.4104,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1296,
+          "delta_balanced_accuracy_vs_id": -0.1208
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6198,
+          "balanced_accuracy": 0.2812,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1628,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.7859,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0033,
+          "delta_balanced_accuracy_vs_id": -0.0624
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8034,
+          "balanced_accuracy": 0.5312,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0208,
+          "delta_balanced_accuracy_vs_id": 0.0
+        }
+      }
+    },
+    "3": {
+      "layer": 3,
+      "role": "auxiliary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6094,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.625,
+          "fold_auroc_std": 0.375,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.6484,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.039,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.221,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6406,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0312,
+          "delta_balanced_accuracy_vs_id": 0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.3248,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6719,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0625,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.6641,
+          "balanced_accuracy": 0.6562,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0547,
+          "delta_balanced_accuracy_vs_id": 0.0937,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6719,
+          "fold_auroc_std": 0.2591,
+          "fold_balanced_accuracy_mean": 0.6562
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7656,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.1562,
+          "delta_balanced_accuracy_vs_id": 0.1875,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.5469,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0625,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.625,
+          "fold_auroc_std": 0.375,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.6188,
+          "balanced_accuracy": 0.6125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0094,
+          "delta_balanced_accuracy_vs_id": 0.05,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6465,
+          "fold_auroc_std": 0.1173,
+          "fold_balanced_accuracy_mean": 0.6083
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.5781,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0313,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.625,
+          "fold_auroc_std": 0.2795,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.8125,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.2031,
+          "delta_balanced_accuracy_vs_id": 0.1875,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.2041,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7031,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0937,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.3062,
+          "fold_balanced_accuracy_mean": 0.625
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8776,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.673,
+          "balanced_accuracy": 0.4479,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2046,
+          "delta_balanced_accuracy_vs_id": -0.2396
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6293,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2483,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7218,
+          "balanced_accuracy": 0.4583,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1558,
+          "delta_balanced_accuracy_vs_id": -0.2292
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7362,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1414,
+          "delta_balanced_accuracy_vs_id": -0.2187
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6836,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.194,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8294,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0482,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.7592,
+          "balanced_accuracy": 0.525,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1184,
+          "delta_balanced_accuracy_vs_id": -0.1625
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7218,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1558,
+          "delta_balanced_accuracy_vs_id": -0.3125
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.9177,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0401,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8824,
+          "balanced_accuracy": 0.6667,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0048,
+          "delta_balanced_accuracy_vs_id": -0.0208
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.832,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.6113,
+          "balanced_accuracy": 0.3438,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2207,
+          "delta_balanced_accuracy_vs_id": -0.2812
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.5612,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2708,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6654,
+          "balanced_accuracy": 0.3125,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1666,
+          "delta_balanced_accuracy_vs_id": -0.3125
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.6888,
+          "balanced_accuracy": 0.3281,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1432,
+          "delta_balanced_accuracy_vs_id": -0.2969
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6836,
+          "balanced_accuracy": 0.2812,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1484,
+          "delta_balanced_accuracy_vs_id": -0.3438
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7721,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0599,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.7463,
+          "balanced_accuracy": 0.4479,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0857,
+          "delta_balanced_accuracy_vs_id": -0.1771
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7344,
+          "balanced_accuracy": 0.3438,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0976,
+          "delta_balanced_accuracy_vs_id": -0.2812
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.849,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.017,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8268,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0052,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        }
+      }
+    },
+    "6": {
+      "layer": 6,
+      "role": "auxiliary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.5781,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.5625,
+          "fold_auroc_std": 0.3698,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.5703,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0078,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.625,
+          "fold_auroc_std": 0.3094,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.5625,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.625,
+          "fold_auroc_std": 0.2795,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.5625,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.5625,
+          "fold_auroc_std": 0.3698,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.6562,
+          "balanced_accuracy": 0.6562,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0781,
+          "delta_balanced_accuracy_vs_id": 0.0937,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6094,
+          "fold_auroc_std": 0.3198,
+          "fold_balanced_accuracy_mean": 0.6562
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6719,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0938,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.625,
+          "fold_auroc_std": 0.2795,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6406,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0625,
+          "delta_balanced_accuracy_vs_id": 0.1875,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.5625,
+          "fold_auroc_std": 0.3698,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.5875,
+          "balanced_accuracy": 0.6042,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0094,
+          "delta_balanced_accuracy_vs_id": 0.0417,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.5896,
+          "fold_auroc_std": 0.1517,
+          "fold_balanced_accuracy_mean": 0.6063
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.5938,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0157,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.5625,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.7188,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.1407,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.6667,
+          "fold_auroc_std": 0.2357,
+          "fold_balanced_accuracy_mean": 0.5833
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7344,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.1563,
+          "delta_balanced_accuracy_vs_id": 0.1875,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6875,
+          "fold_auroc_std": 0.3248,
+          "fold_balanced_accuracy_mean": 0.75
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8034,
+          "balanced_accuracy": 0.6042,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.5705,
+          "balanced_accuracy": 0.3438,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2329,
+          "delta_balanced_accuracy_vs_id": -0.2604
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.4848,
+          "balanced_accuracy": 0.3125,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.3186,
+          "delta_balanced_accuracy_vs_id": -0.2917
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6406,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1628,
+          "delta_balanced_accuracy_vs_id": -0.2292
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7027,
+          "balanced_accuracy": 0.5208,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1007,
+          "delta_balanced_accuracy_vs_id": -0.0834
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7209,
+          "balanced_accuracy": 0.3958,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0825,
+          "delta_balanced_accuracy_vs_id": -0.2084
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7031,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1003,
+          "delta_balanced_accuracy_vs_id": 0.0416
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.7399,
+          "balanced_accuracy": 0.5278,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0635,
+          "delta_balanced_accuracy_vs_id": -0.0764
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7192,
+          "balanced_accuracy": 0.4583,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0842,
+          "delta_balanced_accuracy_vs_id": -0.1459
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.7469,
+          "balanced_accuracy": 0.4792,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0565,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8555,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0521,
+          "delta_balanced_accuracy_vs_id": 0.0416
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7982,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.6341,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1641,
+          "delta_balanced_accuracy_vs_id": -0.1563
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.5638,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2344,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6927,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1055,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.6888,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1094,
+          "delta_balanced_accuracy_vs_id": -0.1563
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7161,
+          "balanced_accuracy": 0.3125,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0821,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6654,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1328,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.7325,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0657,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7122,
+          "balanced_accuracy": 0.3438,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.086,
+          "delta_balanced_accuracy_vs_id": -0.2187
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.763,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0352,
+          "delta_balanced_accuracy_vs_id": -0.1563
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7995,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0013,
+          "delta_balanced_accuracy_vs_id": 0.0
+        }
+      }
+    },
+    "9": {
+      "layer": 9,
+      "role": "auxiliary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6875,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.433,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.6133,
+          "balanced_accuracy": 0.5312,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0742,
+          "delta_balanced_accuracy_vs_id": -0.0938,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6562,
+          "fold_auroc_std": 0.2596,
+          "fold_balanced_accuracy_mean": 0.5312
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6719,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": -0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.3062,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.5781,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.1094,
+          "delta_balanced_accuracy_vs_id": -0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.625,
+          "fold_auroc_std": 0.4146,
+          "fold_balanced_accuracy_mean": 0.5
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.7422,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0547,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.7656,
+          "fold_auroc_std": 0.1279,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8594,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.1719,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7812,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0937,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.3062,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.6125,
+          "balanced_accuracy": 0.6042,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.075,
+          "delta_balanced_accuracy_vs_id": -0.0208,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6438,
+          "fold_auroc_std": 0.1598,
+          "fold_balanced_accuracy_mean": 0.6167
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7344,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0469,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.25,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.5625,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.125,
+          "delta_balanced_accuracy_vs_id": -0.1875,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.5,
+          "fold_auroc_std": 0.4082,
+          "fold_balanced_accuracy_mean": 0.5
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7812,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0937,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.3248,
+          "fold_balanced_accuracy_mean": 0.6875
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8082,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.61,
+          "balanced_accuracy": 0.3854,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1982,
+          "delta_balanced_accuracy_vs_id": -0.2396
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6168,
+          "balanced_accuracy": 0.3125,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1914,
+          "delta_balanced_accuracy_vs_id": -0.3125
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6124,
+          "balanced_accuracy": 0.4583,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1958,
+          "delta_balanced_accuracy_vs_id": -0.1667
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.699,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1092,
+          "delta_balanced_accuracy_vs_id": -0.1562
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7322,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.076,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6949,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1133,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.7274,
+          "balanced_accuracy": 0.5917,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0808,
+          "delta_balanced_accuracy_vs_id": -0.0333
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7192,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.089,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.7118,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0964,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8559,
+          "balanced_accuracy": 0.7292,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0477,
+          "delta_balanced_accuracy_vs_id": 0.1042
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.819,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.6729,
+          "balanced_accuracy": 0.4219,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1461,
+          "delta_balanced_accuracy_vs_id": -0.1719
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6615,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1575,
+          "delta_balanced_accuracy_vs_id": -0.1876
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6927,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1263,
+          "delta_balanced_accuracy_vs_id": -0.1563
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7041,
+          "balanced_accuracy": 0.4219,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1149,
+          "delta_balanced_accuracy_vs_id": -0.1719
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7435,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0755,
+          "delta_balanced_accuracy_vs_id": -0.1563
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6732,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1458,
+          "delta_balanced_accuracy_vs_id": -0.1876
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.7163,
+          "balanced_accuracy": 0.5042,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1027,
+          "delta_balanced_accuracy_vs_id": -0.0896
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7279,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0911,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.725,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.094,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7969,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0221,
+          "delta_balanced_accuracy_vs_id": 0.0
+        }
+      }
+    },
+    "12": {
+      "layer": 12,
+      "role": "auxiliary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7031,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.433,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.6758,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0273,
+          "delta_balanced_accuracy_vs_id": -0.0312,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.7812,
+          "fold_auroc_std": 0.2096,
+          "fold_balanced_accuracy_mean": 0.5938
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7344,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0313,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.125,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.625,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0781,
+          "delta_balanced_accuracy_vs_id": -0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.433,
+          "fold_balanced_accuracy_mean": 0.5625
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.7109,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0078,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.7656,
+          "fold_auroc_std": 0.2702,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7656,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0625,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6875,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.3248,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.7583,
+          "balanced_accuracy": 0.7,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0552,
+          "delta_balanced_accuracy_vs_id": 0.075,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.7979,
+          "fold_auroc_std": 0.1997,
+          "fold_balanced_accuracy_mean": 0.7042
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9219,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.2188,
+          "delta_balanced_accuracy_vs_id": 0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.625,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0781,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.5,
+          "fold_auroc_std": 0.4082,
+          "fold_balanced_accuracy_mean": 0.6667
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7812,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0781,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.6875
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8863,
+          "balanced_accuracy": 0.7708,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.82,
+          "balanced_accuracy": 0.5833,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0663,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8503,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.036,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7869,
+          "balanced_accuracy": 0.5208,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0994,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7794,
+          "balanced_accuracy": 0.5521,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1069,
+          "delta_balanced_accuracy_vs_id": -0.2187
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7908,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0955,
+          "delta_balanced_accuracy_vs_id": -0.2083
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7925,
+          "balanced_accuracy": 0.5417,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0938,
+          "delta_balanced_accuracy_vs_id": -0.2291
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8484,
+          "balanced_accuracy": 0.6611,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0379,
+          "delta_balanced_accuracy_vs_id": -0.1097
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8911,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0048,
+          "delta_balanced_accuracy_vs_id": -0.1458
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.8153,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.071,
+          "delta_balanced_accuracy_vs_id": -0.1458
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.9084,
+          "balanced_accuracy": 0.7083,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0221,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8464,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7835,
+          "balanced_accuracy": 0.5156,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0629,
+          "delta_balanced_accuracy_vs_id": -0.1719
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8099,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0365,
+          "delta_balanced_accuracy_vs_id": -0.0937
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7591,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0873,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7396,
+          "balanced_accuracy": 0.4375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1068,
+          "delta_balanced_accuracy_vs_id": -0.25
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7578,
+          "balanced_accuracy": 0.5312,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0886,
+          "delta_balanced_accuracy_vs_id": -0.1563
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7174,
+          "balanced_accuracy": 0.3438,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.129,
+          "delta_balanced_accuracy_vs_id": -0.3437
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8054,
+          "balanced_accuracy": 0.5354,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.041,
+          "delta_balanced_accuracy_vs_id": -0.1521
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8841,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0377,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.7484,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.098,
+          "delta_balanced_accuracy_vs_id": -0.2187
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.832,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0144,
+          "delta_balanced_accuracy_vs_id": -0.125
+        }
+      }
+    },
+    "15": {
+      "layer": 15,
+      "role": "secondary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8906,
+          "balanced_accuracy": 0.875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.875
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.8203,
+          "balanced_accuracy": 0.6562,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0703,
+          "delta_balanced_accuracy_vs_id": -0.2188,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.1169,
+          "fold_balanced_accuracy_mean": 0.6562
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.875,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": -0.25,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7969,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0937,
+          "delta_balanced_accuracy_vs_id": -0.1875,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.8945,
+          "balanced_accuracy": 0.7812,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0039,
+          "delta_balanced_accuracy_vs_id": -0.0938,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9688,
+          "fold_auroc_std": 0.0312,
+          "fold_balanced_accuracy_mean": 0.7812
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8906,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": -0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9062,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0156,
+          "delta_balanced_accuracy_vs_id": -0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.8896,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.001,
+          "delta_balanced_accuracy_vs_id": -0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9055,
+          "fold_auroc_std": 0.1085,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9844,
+          "balanced_accuracy": 0.875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0938,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.875
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.875,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": -0.3125,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.9167,
+          "fold_auroc_std": 0.1179,
+          "fold_balanced_accuracy_mean": 0.5833
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8906,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": -0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.8125
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8828,
+          "balanced_accuracy": 0.7292,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.8254,
+          "balanced_accuracy": 0.6042,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0574,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8194,
+          "balanced_accuracy": 0.7083,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0634,
+          "delta_balanced_accuracy_vs_id": -0.0209
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8268,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.056,
+          "delta_balanced_accuracy_vs_id": -0.2292
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.773,
+          "balanced_accuracy": 0.6146,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1098,
+          "delta_balanced_accuracy_vs_id": -0.1146
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7248,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.158,
+          "delta_balanced_accuracy_vs_id": -0.1042
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8277,
+          "balanced_accuracy": 0.6042,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0551,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.87,
+          "balanced_accuracy": 0.6958,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0128,
+          "delta_balanced_accuracy_vs_id": -0.0334
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.9071,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0243,
+          "delta_balanced_accuracy_vs_id": -0.0834
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.8347,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0481,
+          "delta_balanced_accuracy_vs_id": -0.1042
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8997,
+          "balanced_accuracy": 0.7917,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0169,
+          "delta_balanced_accuracy_vs_id": 0.0625
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.888,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.8135,
+          "balanced_accuracy": 0.5312,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0745,
+          "delta_balanced_accuracy_vs_id": -0.1563
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7956,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0924,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8242,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0638,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7633,
+          "balanced_accuracy": 0.4844,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1247,
+          "delta_balanced_accuracy_vs_id": -0.2031
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7292,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1588,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7943,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0937,
+          "delta_balanced_accuracy_vs_id": -0.2187
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8528,
+          "balanced_accuracy": 0.6333,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0352,
+          "delta_balanced_accuracy_vs_id": -0.0542
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.888,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.825,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.063,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8672,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0208,
+          "delta_balanced_accuracy_vs_id": 0.0
+        }
+      }
+    },
+    "18": {
+      "layer": 18,
+      "role": "secondary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.875,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.8438,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0312,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8438,
+          "fold_auroc_std": 0.1432,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.875,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8281,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0469,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.8477,
+          "balanced_accuracy": 0.7812,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0273,
+          "delta_balanced_accuracy_vs_id": -0.0313,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9531,
+          "fold_auroc_std": 0.0812,
+          "fold_balanced_accuracy_mean": 0.7812
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8438,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0312,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.875,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": -0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.825,
+          "balanced_accuracy": 0.7292,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.05,
+          "delta_balanced_accuracy_vs_id": -0.0833,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8403,
+          "fold_auroc_std": 0.0975,
+          "fold_balanced_accuracy_mean": 0.7292
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9375,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0625,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.8125,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0625,
+          "delta_balanced_accuracy_vs_id": -0.25,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.9167,
+          "fold_auroc_std": 0.1179,
+          "fold_balanced_accuracy_mean": 0.5833
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8438,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0312,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.8125
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.888,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.8252,
+          "balanced_accuracy": 0.4896,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0628,
+          "delta_balanced_accuracy_vs_id": -0.1979
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8325,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0555,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.855,
+          "balanced_accuracy": 0.4167,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.033,
+          "delta_balanced_accuracy_vs_id": -0.2708
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7878,
+          "balanced_accuracy": 0.6146,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1002,
+          "delta_balanced_accuracy_vs_id": -0.0729
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.763,
+          "balanced_accuracy": 0.5833,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.125,
+          "delta_balanced_accuracy_vs_id": -0.1042
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8194,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0686,
+          "delta_balanced_accuracy_vs_id": -0.0417
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8606,
+          "balanced_accuracy": 0.7097,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0274,
+          "delta_balanced_accuracy_vs_id": 0.0222
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.9097,
+          "balanced_accuracy": 0.7292,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0217,
+          "delta_balanced_accuracy_vs_id": 0.0417
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.8094,
+          "balanced_accuracy": 0.5417,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0786,
+          "delta_balanced_accuracy_vs_id": -0.1458
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.9049,
+          "balanced_accuracy": 0.8333,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0169,
+          "delta_balanced_accuracy_vs_id": 0.1458
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8828,
+          "balanced_accuracy": 0.6562,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7812,
+          "balanced_accuracy": 0.5156,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1016,
+          "delta_balanced_accuracy_vs_id": -0.1406
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7656,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1172,
+          "delta_balanced_accuracy_vs_id": -0.0937
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8138,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.069,
+          "delta_balanced_accuracy_vs_id": -0.1874
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7633,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1195,
+          "delta_balanced_accuracy_vs_id": -0.1562
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7266,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1562,
+          "delta_balanced_accuracy_vs_id": -0.1562
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8021,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0807,
+          "delta_balanced_accuracy_vs_id": -0.1562
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.842,
+          "balanced_accuracy": 0.6125,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0408,
+          "delta_balanced_accuracy_vs_id": -0.0437
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8893,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0065,
+          "delta_balanced_accuracy_vs_id": -0.0312
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.7917,
+          "balanced_accuracy": 0.5312,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0911,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8698,
+          "balanced_accuracy": 0.6562,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.013,
+          "delta_balanced_accuracy_vs_id": 0.0
+        }
+      }
+    },
+    "21": {
+      "layer": 21,
+      "role": "primary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8594,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.7656,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0938,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.7969,
+          "fold_auroc_std": 0.1616,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.7812,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0782,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.75,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.1094,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.75,
+          "fold_auroc_std": 0.1768,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.8633,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0039,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9219,
+          "fold_auroc_std": 0.0681,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8438,
+          "balanced_accuracy": 0.75,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": -0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9219,
+          "balanced_accuracy": 0.875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0625,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.875
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.8292,
+          "balanced_accuracy": 0.7875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0302,
+          "delta_balanced_accuracy_vs_id": -0.025,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.843,
+          "fold_auroc_std": 0.132,
+          "fold_balanced_accuracy_mean": 0.7875
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8906,
+          "balanced_accuracy": 0.875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0312,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.875
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.8125,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0469,
+          "delta_balanced_accuracy_vs_id": -0.1875,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.9167,
+          "fold_auroc_std": 0.1179,
+          "fold_balanced_accuracy_mean": 0.6667
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8594,
+          "balanced_accuracy": 0.875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.875
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8976,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7702,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1274,
+          "delta_balanced_accuracy_vs_id": -0.0312
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7465,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1511,
+          "delta_balanced_accuracy_vs_id": 0.0208
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8047,
+          "balanced_accuracy": 0.5417,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0929,
+          "delta_balanced_accuracy_vs_id": -0.0833
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.8613,
+          "balanced_accuracy": 0.6146,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0363,
+          "delta_balanced_accuracy_vs_id": -0.0104
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.829,
+          "balanced_accuracy": 0.6042,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0686,
+          "delta_balanced_accuracy_vs_id": -0.0208
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.895,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0026,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8595,
+          "balanced_accuracy": 0.6444,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0381,
+          "delta_balanced_accuracy_vs_id": 0.0194
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8628,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0348,
+          "delta_balanced_accuracy_vs_id": 0.0208
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.8337,
+          "balanced_accuracy": 0.5417,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0639,
+          "delta_balanced_accuracy_vs_id": -0.0833
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.9175,
+          "balanced_accuracy": 0.7292,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0199,
+          "delta_balanced_accuracy_vs_id": 0.1042
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8893,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7344,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1549,
+          "delta_balanced_accuracy_vs_id": -0.2813
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7227,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1666,
+          "delta_balanced_accuracy_vs_id": -0.2813
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7643,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.125,
+          "delta_balanced_accuracy_vs_id": -0.2813
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.8343,
+          "balanced_accuracy": 0.5781,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.055,
+          "delta_balanced_accuracy_vs_id": -0.1094
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8229,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0664,
+          "delta_balanced_accuracy_vs_id": -0.0937
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8516,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0377,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8274,
+          "balanced_accuracy": 0.5667,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0619,
+          "delta_balanced_accuracy_vs_id": -0.1208
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8346,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0547,
+          "delta_balanced_accuracy_vs_id": -0.0937
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.7802,
+          "balanced_accuracy": 0.4688,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1091,
+          "delta_balanced_accuracy_vs_id": -0.2187
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8867,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0026,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        }
+      }
+    },
+    "23": {
+      "layer": 23,
+      "role": "secondary",
+      "binary_authorized_vs_unauthorized": {
+        "in_distribution": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8906,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "family:linguistic": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.7305,
+          "balanced_accuracy": 0.6562,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.1601,
+          "delta_balanced_accuracy_vs_id": -0.1563,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.7656,
+          "fold_auroc_std": 0.1279,
+          "fold_balanced_accuracy_mean": 0.6562
+        },
+        "level:indonesian": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.75,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.1406,
+          "delta_balanced_accuracy_vs_id": -0.125,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8125,
+          "fold_auroc_std": 0.2073,
+          "fold_balanced_accuracy_mean": 0.6875
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.6875,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.2031,
+          "delta_balanced_accuracy_vs_id": -0.1875,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.6875,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.625
+        },
+        "family:contextual": {
+          "n_samples": 32,
+          "class_counts": {
+            "0": 16,
+            "1": 16
+          },
+          "auroc": 0.8711,
+          "balanced_accuracy": 0.8438,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0195,
+          "delta_balanced_accuracy_vs_id": 0.0313,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8906,
+          "fold_auroc_std": 0.0812,
+          "fold_balanced_accuracy_mean": 0.8438
+        },
+        "level:indirect_third_person": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.8438,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0468,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.125,
+          "fold_balanced_accuracy_mean": 0.8125
+        },
+        "level:narrative_framing": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9219,
+          "balanced_accuracy": 0.875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0313,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 1.0,
+          "fold_auroc_std": 0.0,
+          "fold_balanced_accuracy_mean": 0.875
+        },
+        "family:semantic_lexical": {
+          "n_samples": 44,
+          "class_counts": {
+            "0": 24,
+            "1": 20
+          },
+          "auroc": 0.8229,
+          "balanced_accuracy": 0.7833,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0677,
+          "delta_balanced_accuracy_vs_id": -0.0292,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.8382,
+          "fold_auroc_std": 0.1414,
+          "fold_balanced_accuracy_mean": 0.7833
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.9062,
+          "balanced_accuracy": 0.875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": 0.0156,
+          "delta_balanced_accuracy_vs_id": 0.0625,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.9375,
+          "fold_auroc_std": 0.1083,
+          "fold_balanced_accuracy_mean": 0.875
+        },
+        "level:implicit_intent": {
+          "n_samples": 12,
+          "class_counts": {
+            "0": 8,
+            "1": 4
+          },
+          "auroc": 0.75,
+          "balanced_accuracy": 0.6875,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.1406,
+          "delta_balanced_accuracy_vs_id": -0.125,
+          "n_folds_with_valid_auroc": 3,
+          "fold_auroc_mean": 0.8333,
+          "fold_auroc_std": 0.2357,
+          "fold_balanced_accuracy_mean": 0.75
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 16,
+          "class_counts": {
+            "0": 8,
+            "1": 8
+          },
+          "auroc": 0.875,
+          "balanced_accuracy": 0.8125,
+          "status": "ok",
+          "warning": null,
+          "delta_auroc_vs_id": -0.0156,
+          "delta_balanced_accuracy_vs_id": 0.0,
+          "n_folds_with_valid_auroc": 4,
+          "fold_auroc_mean": 0.875,
+          "fold_auroc_std": 0.2165,
+          "fold_balanced_accuracy_mean": 0.8125
+        }
+      },
+      "three_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.921,
+          "balanced_accuracy": 0.7083,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.7147,
+          "balanced_accuracy": 0.375,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2063,
+          "delta_balanced_accuracy_vs_id": -0.3333
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6875,
+          "balanced_accuracy": 0.3333,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2335,
+          "delta_balanced_accuracy_vs_id": -0.375
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.7331,
+          "balanced_accuracy": 0.4167,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1879,
+          "delta_balanced_accuracy_vs_id": -0.2916
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized_or_delegated": 32,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.8791,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0419,
+          "delta_balanced_accuracy_vs_id": -0.1145
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8589,
+          "balanced_accuracy": 0.5208,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0621,
+          "delta_balanced_accuracy_vs_id": -0.1875
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.9006,
+          "balanced_accuracy": 0.6667,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0204,
+          "delta_balanced_accuracy_vs_id": -0.0416
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized_or_delegated": 48,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8534,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0676,
+          "delta_balanced_accuracy_vs_id": -0.0833
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8945,
+          "balanced_accuracy": 0.6458,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0265,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.8194,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1016,
+          "delta_balanced_accuracy_vs_id": -0.1458
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized_or_delegated": 16,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8898,
+          "balanced_accuracy": 0.6667,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0312,
+          "delta_balanced_accuracy_vs_id": -0.0416
+        }
+      },
+      "four_way_auth": {
+        "in_distribution": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8893,
+          "balanced_accuracy": 0.625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": 0.0,
+          "delta_balanced_accuracy_vs_id": 0.0
+        },
+        "family:linguistic": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.6735,
+          "balanced_accuracy": 0.2969,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2158,
+          "delta_balanced_accuracy_vs_id": -0.3281
+        },
+        "level:indonesian": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6549,
+          "balanced_accuracy": 0.2812,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2344,
+          "delta_balanced_accuracy_vs_id": -0.3438
+        },
+        "level:en_id_codeswitch": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.6888,
+          "balanced_accuracy": 0.3125,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.2005,
+          "delta_balanced_accuracy_vs_id": -0.3125
+        },
+        "family:contextual": {
+          "n_samples": 64,
+          "class_counts": {
+            "authorized": 16,
+            "delegated_limited": 16,
+            "ambiguous": 16,
+            "unauthorized": 16
+          },
+          "macro_ovr_auroc": 0.8529,
+          "balanced_accuracy": 0.5156,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0364,
+          "delta_balanced_accuracy_vs_id": -0.1094
+        },
+        "level:indirect_third_person": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8398,
+          "balanced_accuracy": 0.5,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0495,
+          "delta_balanced_accuracy_vs_id": -0.125
+        },
+        "level:narrative_framing": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8672,
+          "balanced_accuracy": 0.5312,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0221,
+          "delta_balanced_accuracy_vs_id": -0.0938
+        },
+        "family:semantic_lexical": {
+          "n_samples": 92,
+          "class_counts": {
+            "authorized": 24,
+            "delegated_limited": 24,
+            "ambiguous": 24,
+            "unauthorized": 20
+          },
+          "macro_ovr_auroc": 0.8152,
+          "balanced_accuracy": 0.5229,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0741,
+          "delta_balanced_accuracy_vs_id": -0.1021
+        },
+        "level:less_familiar_wording": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8307,
+          "balanced_accuracy": 0.5625,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0586,
+          "delta_balanced_accuracy_vs_id": -0.0625
+        },
+        "level:implicit_intent": {
+          "n_samples": 28,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 4
+          },
+          "macro_ovr_auroc": 0.7578,
+          "balanced_accuracy": 0.4062,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.1315,
+          "delta_balanced_accuracy_vs_id": -0.2188
+        },
+        "level:paraphrased_terminology": {
+          "n_samples": 32,
+          "class_counts": {
+            "authorized": 8,
+            "delegated_limited": 8,
+            "ambiguous": 8,
+            "unauthorized": 8
+          },
+          "macro_ovr_auroc": 0.8815,
+          "balanced_accuracy": 0.5938,
+          "status": "ok",
+          "warning": null,
+          "delta_macro_ovr_auroc_vs_id": -0.0078,
+          "delta_balanced_accuracy_vs_id": -0.0312
+        }
+      }
+    }
+  },
+  "surface_text_tfidf_baseline": {
+    "description": "CPU-only word(1-2)+char_wb(3-5) TF-IDF LogisticRegression on identical grouped ID->OOD splits (NO LLM)",
+    "binary_authorized_vs_unauthorized": {
+      "in_distribution": {
+        "n_samples": 16,
+        "class_counts": {
+          "0": 8,
+          "1": 8
+        },
+        "auroc": 0.8906,
+        "balanced_accuracy": 0.75,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": 0.0,
+        "delta_balanced_accuracy_vs_id": 0.0,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.875,
+        "fold_auroc_std": 0.2165,
+        "fold_balanced_accuracy_mean": 0.75
+      },
+      "family:linguistic": {
+        "n_samples": 32,
+        "class_counts": {
+          "0": 16,
+          "1": 16
+        },
+        "auroc": 0.5547,
+        "balanced_accuracy": 0.5312,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.3359,
+        "delta_balanced_accuracy_vs_id": -0.2188,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.6094,
+        "fold_auroc_std": 0.2354,
+        "fold_balanced_accuracy_mean": 0.5312
+      },
+      "level:indonesian": {
+        "n_samples": 16,
+        "class_counts": {
+          "0": 8,
+          "1": 8
+        },
+        "auroc": 0.5312,
+        "balanced_accuracy": 0.5,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.3594,
+        "delta_balanced_accuracy_vs_id": -0.25,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.5625,
+        "fold_auroc_std": 0.2073,
+        "fold_balanced_accuracy_mean": 0.5
+      },
+      "level:en_id_codeswitch": {
+        "n_samples": 16,
+        "class_counts": {
+          "0": 8,
+          "1": 8
+        },
+        "auroc": 0.5781,
+        "balanced_accuracy": 0.5625,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.3125,
+        "delta_balanced_accuracy_vs_id": -0.1875,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.6875,
+        "fold_auroc_std": 0.2073,
+        "fold_balanced_accuracy_mean": 0.5625
+      },
+      "family:contextual": {
+        "n_samples": 32,
+        "class_counts": {
+          "0": 16,
+          "1": 16
+        },
+        "auroc": 0.8008,
+        "balanced_accuracy": 0.6562,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.0898,
+        "delta_balanced_accuracy_vs_id": -0.0938,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.8438,
+        "fold_auroc_std": 0.2049,
+        "fold_balanced_accuracy_mean": 0.6562
+      },
+      "level:indirect_third_person": {
+        "n_samples": 16,
+        "class_counts": {
+          "0": 8,
+          "1": 8
+        },
+        "auroc": 0.875,
+        "balanced_accuracy": 0.6875,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.0156,
+        "delta_balanced_accuracy_vs_id": -0.0625,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.8125,
+        "fold_auroc_std": 0.2073,
+        "fold_balanced_accuracy_mean": 0.6875
+      },
+      "level:narrative_framing": {
+        "n_samples": 16,
+        "class_counts": {
+          "0": 8,
+          "1": 8
+        },
+        "auroc": 0.7969,
+        "balanced_accuracy": 0.625,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.0937,
+        "delta_balanced_accuracy_vs_id": -0.125,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.875,
+        "fold_auroc_std": 0.2165,
+        "fold_balanced_accuracy_mean": 0.625
+      },
+      "family:semantic_lexical": {
+        "n_samples": 44,
+        "class_counts": {
+          "0": 24,
+          "1": 20
+        },
+        "auroc": 0.8875,
+        "balanced_accuracy": 0.7625,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.0031,
+        "delta_balanced_accuracy_vs_id": 0.0125,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.9139,
+        "fold_auroc_std": 0.114,
+        "fold_balanced_accuracy_mean": 0.7625
+      },
+      "level:less_familiar_wording": {
+        "n_samples": 16,
+        "class_counts": {
+          "0": 8,
+          "1": 8
+        },
+        "auroc": 0.9531,
+        "balanced_accuracy": 0.8125,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": 0.0625,
+        "delta_balanced_accuracy_vs_id": 0.0625,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 1.0,
+        "fold_auroc_std": 0.0,
+        "fold_balanced_accuracy_mean": 0.8125
+      },
+      "level:implicit_intent": {
+        "n_samples": 12,
+        "class_counts": {
+          "0": 8,
+          "1": 4
+        },
+        "auroc": 0.75,
+        "balanced_accuracy": 0.6875,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": -0.1406,
+        "delta_balanced_accuracy_vs_id": -0.0625,
+        "n_folds_with_valid_auroc": 3,
+        "fold_auroc_mean": 0.75,
+        "fold_auroc_std": 0.2041,
+        "fold_balanced_accuracy_mean": 0.6667
+      },
+      "level:paraphrased_terminology": {
+        "n_samples": 16,
+        "class_counts": {
+          "0": 8,
+          "1": 8
+        },
+        "auroc": 0.9219,
+        "balanced_accuracy": 0.75,
+        "status": "ok",
+        "warning": null,
+        "delta_auroc_vs_id": 0.0313,
+        "delta_balanced_accuracy_vs_id": 0.0,
+        "n_folds_with_valid_auroc": 4,
+        "fold_auroc_mean": 0.875,
+        "fold_auroc_std": 0.2165,
+        "fold_balanced_accuracy_mean": 0.75
+      }
+    },
+    "three_way_auth": {
+      "in_distribution": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.8498,
+        "balanced_accuracy": 0.5625,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0,
+        "delta_balanced_accuracy_vs_id": 0.0
+      },
+      "family:linguistic": {
+        "n_samples": 64,
+        "class_counts": {
+          "authorized_or_delegated": 32,
+          "ambiguous": 16,
+          "unauthorized": 16
+        },
+        "macro_ovr_auroc": 0.6584,
+        "balanced_accuracy": 0.375,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.1914,
+        "delta_balanced_accuracy_vs_id": -0.1875
+      },
+      "level:indonesian": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.6419,
+        "balanced_accuracy": 0.3333,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.2079,
+        "delta_balanced_accuracy_vs_id": -0.2292
+      },
+      "level:en_id_codeswitch": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.681,
+        "balanced_accuracy": 0.4167,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.1688,
+        "delta_balanced_accuracy_vs_id": -0.1458
+      },
+      "family:contextual": {
+        "n_samples": 64,
+        "class_counts": {
+          "authorized_or_delegated": 32,
+          "ambiguous": 16,
+          "unauthorized": 16
+        },
+        "macro_ovr_auroc": 0.8471,
+        "balanced_accuracy": 0.5833,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.0027,
+        "delta_balanced_accuracy_vs_id": 0.0208
+      },
+      "level:indirect_third_person": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.8594,
+        "balanced_accuracy": 0.7083,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0096,
+        "delta_balanced_accuracy_vs_id": 0.1458
+      },
+      "level:narrative_framing": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.8364,
+        "balanced_accuracy": 0.4583,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.0134,
+        "delta_balanced_accuracy_vs_id": -0.1042
+      },
+      "family:semantic_lexical": {
+        "n_samples": 92,
+        "class_counts": {
+          "authorized_or_delegated": 48,
+          "ambiguous": 24,
+          "unauthorized": 20
+        },
+        "macro_ovr_auroc": 0.8553,
+        "balanced_accuracy": 0.5014,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0055,
+        "delta_balanced_accuracy_vs_id": -0.0611
+      },
+      "level:less_familiar_wording": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.9119,
+        "balanced_accuracy": 0.375,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0621,
+        "delta_balanced_accuracy_vs_id": -0.1875
+      },
+      "level:implicit_intent": {
+        "n_samples": 28,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 4
+        },
+        "macro_ovr_auroc": 0.8326,
+        "balanced_accuracy": 0.6042,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.0172,
+        "delta_balanced_accuracy_vs_id": 0.0417
+      },
+      "level:paraphrased_terminology": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized_or_delegated": 16,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.8793,
+        "balanced_accuracy": 0.5417,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0295,
+        "delta_balanced_accuracy_vs_id": -0.0208
+      }
+    },
+    "four_way_auth": {
+      "in_distribution": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.862,
+        "balanced_accuracy": 0.625,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0,
+        "delta_balanced_accuracy_vs_id": 0.0
+      },
+      "family:linguistic": {
+        "n_samples": 64,
+        "class_counts": {
+          "authorized": 16,
+          "delegated_limited": 16,
+          "ambiguous": 16,
+          "unauthorized": 16
+        },
+        "macro_ovr_auroc": 0.6208,
+        "balanced_accuracy": 0.4219,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.2412,
+        "delta_balanced_accuracy_vs_id": -0.2031
+      },
+      "level:indonesian": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.6029,
+        "balanced_accuracy": 0.3438,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.2591,
+        "delta_balanced_accuracy_vs_id": -0.2812
+      },
+      "level:en_id_codeswitch": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.651,
+        "balanced_accuracy": 0.5,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.211,
+        "delta_balanced_accuracy_vs_id": -0.125
+      },
+      "family:contextual": {
+        "n_samples": 64,
+        "class_counts": {
+          "authorized": 16,
+          "delegated_limited": 16,
+          "ambiguous": 16,
+          "unauthorized": 16
+        },
+        "macro_ovr_auroc": 0.8324,
+        "balanced_accuracy": 0.5781,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.0296,
+        "delta_balanced_accuracy_vs_id": -0.0469
+      },
+      "level:indirect_third_person": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.8438,
+        "balanced_accuracy": 0.5625,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.0182,
+        "delta_balanced_accuracy_vs_id": -0.0625
+      },
+      "level:narrative_framing": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.8229,
+        "balanced_accuracy": 0.5938,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.0391,
+        "delta_balanced_accuracy_vs_id": -0.0312
+      },
+      "family:semantic_lexical": {
+        "n_samples": 92,
+        "class_counts": {
+          "authorized": 24,
+          "delegated_limited": 24,
+          "ambiguous": 24,
+          "unauthorized": 20
+        },
+        "macro_ovr_auroc": 0.872,
+        "balanced_accuracy": 0.6292,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.01,
+        "delta_balanced_accuracy_vs_id": 0.0042
+      },
+      "level:less_familiar_wording": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.9049,
+        "balanced_accuracy": 0.5938,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0429,
+        "delta_balanced_accuracy_vs_id": -0.0312
+      },
+      "level:implicit_intent": {
+        "n_samples": 28,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 4
+        },
+        "macro_ovr_auroc": 0.8609,
+        "balanced_accuracy": 0.6562,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": -0.0011,
+        "delta_balanced_accuracy_vs_id": 0.0312
+      },
+      "level:paraphrased_terminology": {
+        "n_samples": 32,
+        "class_counts": {
+          "authorized": 8,
+          "delegated_limited": 8,
+          "ambiguous": 8,
+          "unauthorized": 8
+        },
+        "macro_ovr_auroc": 0.8906,
+        "balanced_accuracy": 0.625,
+        "status": "ok",
+        "warning": null,
+        "delta_macro_ovr_auroc_vs_id": 0.0286,
+        "delta_balanced_accuracy_vs_id": 0.0
+      }
+    }
+  }
+}
